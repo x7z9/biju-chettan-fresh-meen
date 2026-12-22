@@ -336,36 +336,36 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
       {/* Install App & Language Card */}
       <section
         id="more-section-language"
-        className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 border border-slate-200/80 dark:border-neutral-800 shadow-xs space-y-4"
+        className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-5 border border-[#BEC9C7] dark:border-[#3F4948] shadow-xs space-y-4"
       >
-        <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-neutral-800">
+        <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-[#3F4948]">
           <img
             src={BUSINESS_LOGO_PATH}
             alt={settings.whatsappGroupNameMl}
-            className="w-14 h-14 rounded-full object-cover shrink-0 border border-slate-200 dark:border-neutral-700"
+            className="w-14 h-14 rounded-full object-cover shrink-0 border border-[#BEC9C7] dark:border-[#3F4948]"
           />
           <div className="min-w-0 flex-1">
-            <p className="text-base font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words">
+            <p className="text-base font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words">
               {settings.whatsappGroupNameMl}
             </p>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 leading-snug break-words mt-0.5">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-[#BEC9C7] leading-snug break-words mt-0.5">
               {lang === 'en' ? settings.locationEn : settings.locationMl} · {settings.phoneDisplay}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug">
+          <h2 className="text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug">
             {t(lang, 'language')}
           </h2>
-          <div className="flex gap-1 p-1 bg-slate-100 dark:bg-black border border-transparent dark:border-neutral-800 rounded-xl">
+          <div className="flex gap-1 p-1 bg-slate-100 dark:bg-[#111414] border border-transparent dark:border-[#3F4948] rounded-xl">
             <button
               type="button"
               onClick={() => onChangeLang('ml')}
               className={`min-h-[42px] px-4 py-1.5 rounded-lg text-sm font-bold leading-snug ${
                 lang === 'ml'
-                  ? 'bg-[#082d59] dark:bg-[#0879d9] text-white'
-                  : 'text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#004341] dark:bg-[#0A5C5A] text-white'
+                  : 'text-slate-700 dark:text-[#BEC9C7] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               മലയാളം
@@ -375,8 +375,8 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
               onClick={() => onChangeLang('en')}
               className={`min-h-[42px] px-4 py-1.5 rounded-lg text-sm font-bold leading-snug ${
                 lang === 'en'
-                  ? 'bg-[#082d59] dark:bg-[#0879d9] text-white'
-                  : 'text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#004341] dark:bg-[#0A5C5A] text-white'
+                  : 'text-slate-700 dark:text-[#BEC9C7] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               English
@@ -386,14 +386,14 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
 
         <PWAInstallButton lang={lang} variant="card" />
 
-        <div className="rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-neutral-300 space-y-1 leading-relaxed">
-          <p className="font-bold text-[#082d59] dark:text-sky-300">
+        <div className="rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-[#BEC9C7] space-y-1 leading-relaxed">
+          <p className="font-bold text-[#004341] dark:text-[#8ED3CF]">
             {t(lang, 'pwa_android_help_title')}
           </p>
           <p className="break-words">{t(lang, 'pwa_android_help_body')}</p>
         </div>
 
-        <div className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-neutral-300 flex items-start gap-2.5 leading-relaxed">
+        <div className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-3.5 text-xs sm:text-sm text-slate-700 dark:text-[#BEC9C7] flex items-start gap-2.5 leading-relaxed">
           <ShieldCheck className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
           <div className="min-w-0 space-y-0.5">
             <p className="font-bold text-slate-900 dark:text-white">
@@ -407,12 +407,12 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
       {/* Offline QR Code & Customer Snapshot Share Card */}
       <section
         id="more-section-qr"
-        className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 border border-slate-200/80 dark:border-neutral-800 shadow-xs space-y-3"
+        className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-5 border border-[#BEC9C7] dark:border-[#3F4948] shadow-xs space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <QrCode className="w-5 h-5 shrink-0 text-[#0879d9] dark:text-sky-400" />
-            <h2 className="text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words">
+            <QrCode className="w-5 h-5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
+            <h2 className="text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words">
               {t(lang, 'qr_section_title')}
             </h2>
           </div>
@@ -426,7 +426,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
           </button>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 leading-relaxed break-words">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#BEC9C7] leading-relaxed break-words">
           {t(lang, 'qr_hint')}
         </p>
 
@@ -442,8 +442,8 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
               onClick={() => setQrMode(mode)}
               className={`min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
                 qrMode === mode
-                  ? 'bg-[#082d59] dark:bg-[#0879d9] text-white border-[#082d59] dark:border-[#0879d9]'
-                  : 'bg-slate-50 dark:bg-black text-slate-700 dark:text-neutral-300 border-slate-200 dark:border-neutral-800'
+                  ? 'bg-[#004341] dark:bg-[#0A5C5A] text-white border-[#004341] dark:border-[#0A5C5A]'
+                  : 'bg-slate-50 dark:bg-[#111414] text-slate-700 dark:text-[#BEC9C7] border-[#BEC9C7] dark:border-[#3F4948]'
               }`}
             >
               {label}
@@ -452,8 +452,8 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
         </div>
 
         {qrSvgDataUri && (
-          <div className="flex flex-col sm:flex-row items-center gap-4 rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-4">
-            <div className="p-2.5 rounded-2xl bg-white border border-slate-200 shrink-0">
+          <div className="flex flex-col sm:flex-row items-center gap-4 rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-4">
+            <div className="p-2.5 rounded-2xl bg-white border border-[#BEC9C7] shrink-0">
               <img
                 src={qrSvgDataUri}
                 alt={t(lang, 'qr_section_title')}
@@ -461,17 +461,17 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
               />
             </div>
             <div className="min-w-0 flex-1 space-y-2.5 text-center sm:text-left">
-              <p className="text-xs text-slate-500 dark:text-neutral-400">
+              <p className="text-xs text-slate-500 dark:text-[#BEC9C7]">
                 {t(lang, 'qr_generated_on')}: {formatDisplayDate(getLocalDateKey(), lang)}
               </p>
-              <p className="text-[11px] font-mono text-slate-600 dark:text-neutral-300 break-all line-clamp-2">
+              <p className="text-[11px] font-mono text-slate-600 dark:text-[#BEC9C7] break-all line-clamp-2">
                 {activeQrUrl}
               </p>
               <div className="flex flex-wrap justify-center sm:justify-start gap-2">
                 <button
                   type="button"
                   onClick={handleCopyQrLink}
-                  className="min-h-[42px] px-3 py-1.5 rounded-xl bg-white dark:bg-neutral-900 border border-slate-300 dark:border-neutral-700 text-slate-800 dark:text-white text-xs font-bold flex items-center gap-1.5"
+                  className="min-h-[42px] px-3 py-1.5 rounded-xl bg-white dark:bg-[#1D2020] border border-slate-300 dark:border-[#3F4948] text-slate-800 dark:text-white text-xs font-bold flex items-center gap-1.5"
                 >
                   {qrCopied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                   <span>{qrCopied ? t(lang, 'snapshot_copied_link') : t(lang, 'snapshot_copy_link')}</span>
@@ -479,7 +479,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                 <button
                   type="button"
                   onClick={handleDownloadQrPng}
-                  className="min-h-[42px] px-3 py-1.5 rounded-xl bg-[#082d59] dark:bg-[#0879d9] text-white text-xs font-bold flex items-center gap-1.5"
+                  className="min-h-[42px] px-3 py-1.5 rounded-xl bg-[#004341] dark:bg-[#0A5C5A] text-white text-xs font-bold flex items-center gap-1.5"
                 >
                   <Download className="w-4 h-4" />
                   <span>{t(lang, 'qr_download_png')}</span>
@@ -504,26 +504,26 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
       {/* Editable Malayalam Message Templates */}
       <section
         id="more-section-templates"
-        className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 border border-slate-200/80 dark:border-neutral-800 shadow-xs space-y-3"
+        className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-5 border border-[#BEC9C7] dark:border-[#3F4948] shadow-xs space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <MessageSquareQuote className="w-5 h-5 shrink-0 text-[#0879d9] dark:text-sky-400" />
-            <h2 className="text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words">
+            <MessageSquareQuote className="w-5 h-5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
+            <h2 className="text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words">
               {t(lang, 'templates_title')}
             </h2>
           </div>
           <button
             type="button"
             onClick={handleResetTemplates}
-            className="min-h-[38px] px-3 py-1 rounded-xl bg-slate-100 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 text-slate-700 dark:text-neutral-300 text-xs font-semibold flex items-center gap-1.5"
+            className="min-h-[38px] px-3 py-1 rounded-xl bg-slate-100 dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] text-slate-700 dark:text-[#BEC9C7] text-xs font-semibold flex items-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>{t(lang, 'template_reset')}</span>
           </button>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 leading-relaxed break-words">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#BEC9C7] leading-relaxed break-words">
           {t(lang, 'templates_hint')}
         </p>
 
@@ -543,16 +543,16 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
             return (
               <div
                 key={tpl.id}
-                className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-3.5 space-y-2"
+                className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-3.5 space-y-2"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-bold text-[#082d59] dark:text-sky-300">
+                  <p className="text-sm font-bold text-[#004341] dark:text-[#8ED3CF]">
                     {label}
                   </p>
                   <button
                     type="button"
                     onClick={() => setEditingTplId(isEditing ? null : tpl.id)}
-                    className="min-h-[34px] px-2.5 py-1 rounded-lg bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 text-xs font-semibold text-slate-700 dark:text-neutral-300"
+                    className="min-h-[34px] px-2.5 py-1 rounded-lg bg-white dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] text-xs font-semibold text-slate-700 dark:text-[#BEC9C7]"
                   >
                     {isEditing ? t(lang, 'close') : t(lang, 'edit')}
                   </button>
@@ -563,10 +563,10 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                     rows={3}
                     value={rawBody}
                     onChange={(e) => handleTemplateBodyChange(tpl.id, e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white text-xs sm:text-sm"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-[#3F4948] bg-white dark:bg-[#1D2020] text-slate-900 dark:text-white text-xs sm:text-sm"
                   />
                 ) : (
-                  <p className="text-xs sm:text-sm text-slate-700 dark:text-neutral-300 whitespace-pre-line break-words leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-700 dark:text-[#BEC9C7] whitespace-pre-line break-words leading-relaxed">
                     {resolved}
                   </p>
                 )}
@@ -591,7 +591,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                         // Ignore
                       }
                     }}
-                    className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-700 text-slate-800 dark:text-white text-xs font-bold flex items-center gap-1.5"
+                    className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] text-slate-800 dark:text-white text-xs font-bold flex items-center gap-1.5"
                   >
                     {copiedTplId === tpl.id ? (
                       <Check className="w-3.5 h-3.5 text-emerald-600" />
@@ -614,15 +614,15 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
       {/* Bilingual Fish Name Glossary Trigger */}
       <section
         id="more-section-glossary"
-        className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 border border-slate-200/80 dark:border-neutral-800 shadow-xs flex flex-wrap items-center justify-between gap-3"
+        className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-5 border border-[#BEC9C7] dark:border-[#3F4948] shadow-xs flex flex-wrap items-center justify-between gap-3"
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <BookOpen className="w-5 h-5 shrink-0 text-[#0879d9] dark:text-sky-400" />
+          <BookOpen className="w-5 h-5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
           <div className="min-w-0">
-            <h2 className="text-base sm:text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words">
+            <h2 className="text-base sm:text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words">
               {t(lang, 'glossary_title')}
             </h2>
-            <p className="text-xs text-slate-600 dark:text-neutral-400">
+            <p className="text-xs text-slate-600 dark:text-[#BEC9C7]">
               {fishList.length} {t(lang, 'fish_word')} · Malayalam ↔ English
             </p>
           </div>
@@ -630,7 +630,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
         <button
           type="button"
           onClick={() => setShowGlossaryModal(true)}
-          className="min-h-[44px] px-4 py-2 rounded-2xl bg-[#082d59] dark:bg-[#0879d9] text-white text-xs sm:text-sm font-bold"
+          className="min-h-[44px] px-4 py-2 rounded-2xl bg-[#004341] dark:bg-[#0A5C5A] text-white text-xs sm:text-sm font-bold"
         >
           {t(lang, 'glossary_btn')}
         </button>
@@ -640,18 +640,18 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
       <section
         id="more-section-trash"
         aria-labelledby="trash-bin-heading"
-        className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 border border-slate-200/80 dark:border-neutral-800 shadow-xs space-y-3"
+        className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-5 border border-[#BEC9C7] dark:border-[#3F4948] shadow-xs space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <Trash2 className="w-5 h-5 shrink-0 text-[#0879d9] dark:text-sky-400" />
+            <Trash2 className="w-5 h-5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
             <h2
               id="trash-bin-heading"
-              className="text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words"
+              className="text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words"
             >
               {t(lang, 'trash_bin')}
               {trashList.length > 0 && (
-                <span className="ml-1.5 tabular-nums text-sm font-bold text-slate-600 dark:text-neutral-400">
+                <span className="ml-1.5 tabular-nums text-sm font-bold text-slate-600 dark:text-[#BEC9C7]">
                   ({trashList.length})
                 </span>
               )}
@@ -688,12 +688,12 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
           )}
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 leading-relaxed break-words">
+        <p className="text-xs sm:text-sm text-slate-600 dark:text-[#BEC9C7] leading-relaxed break-words">
           {t(lang, 'trash_hint')}
         </p>
 
         {trashList.length === 0 ? (
-          <div className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-4 text-sm text-slate-500 dark:text-neutral-400 leading-relaxed">
+          <div className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-4 text-sm text-slate-500 dark:text-[#BEC9C7] leading-relaxed">
             {t(lang, 'trash_empty')}
           </div>
         ) : (
@@ -706,10 +706,10 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-3 flex flex-col min-[420px]:flex-row min-[420px]:items-center justify-between gap-3"
+                  className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-3 flex flex-col min-[420px]:flex-row min-[420px]:items-center justify-between gap-3"
                 >
                   <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <div className="relative w-14 h-16 rounded-xl bg-white dark:bg-[#0a0a0a] border border-slate-200 dark:border-neutral-800 overflow-hidden flex items-center justify-center shrink-0">
+                    <div className="relative w-14 h-16 rounded-xl bg-white dark:bg-[#191C1C] border border-[#BEC9C7] dark:border-[#3F4948] overflow-hidden flex items-center justify-center shrink-0">
                       <ResilientFishImage
                         src={photoSrc}
                         fallbackSrc={item.fish.referenceImage}
@@ -721,7 +721,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                       <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug break-words">
                         {item.fish.nameMl}
                       </p>
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 leading-snug break-words">
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-[#BEC9C7] leading-snug break-words">
                         {item.fish.pronunciationLatin}
                         {item.fish.nameEn ? ` · ${item.fish.nameEn}` : ''}
                       </p>
@@ -744,7 +744,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                           setTrashBusy(false);
                         }
                       }}
-                      className="flex-1 min-[420px]:flex-initial min-h-[44px] px-3.5 py-2 rounded-xl bg-[#082d59] dark:bg-[#0879d9] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 hover:bg-[#0b3c75] dark:hover:bg-[#0667ba] disabled:opacity-50 leading-snug"
+                      className="flex-1 min-[420px]:flex-initial min-h-[44px] px-3.5 py-2 rounded-xl bg-[#004341] dark:bg-[#0A5C5A] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 hover:bg-[#0A5C5A] dark:hover:bg-[#004341] disabled:opacity-50 leading-snug"
                     >
                       <RotateCcw className="w-4 h-4 shrink-0" />
                       <span>{t(lang, 'trash_restore')}</span>
@@ -777,17 +777,17 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
       {/* Daily History */}
       <section
         id="more-section-history"
-        className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 border border-slate-200/80 dark:border-neutral-800 shadow-xs space-y-3"
+        className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-5 border border-[#BEC9C7] dark:border-[#3F4948] shadow-xs space-y-3"
       >
         <div className="flex items-center gap-2">
-          <Calendar className="w-5 h-5 shrink-0 text-[#0879d9] dark:text-sky-400" />
-          <h2 className="text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug">
+          <Calendar className="w-5 h-5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
+          <h2 className="text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug">
             {t(lang, 'history')}
           </h2>
         </div>
 
         {historyWithAvailable.length === 0 ? (
-          <p className="text-sm text-slate-500 dark:text-neutral-400 leading-relaxed">{t(lang, 'no_history')}</p>
+          <p className="text-sm text-slate-500 dark:text-[#BEC9C7] leading-relaxed">{t(lang, 'no_history')}</p>
         ) : (
           <div className="space-y-2.5">
             {historyWithAvailable.slice(0, 14).map((rec) => {
@@ -804,11 +804,11 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
               return (
                 <div
                   key={rec.dateKey}
-                  className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-3.5 space-y-1"
+                  className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-3.5 space-y-1"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-[#082d59] dark:text-sky-300 leading-snug">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug">
                     <span className="break-words">{formatDisplayDate(rec.dateKey, lang)}</span>
-                    <span className="tabular-nums text-slate-600 dark:text-neutral-400 shrink-0">
+                    <span className="tabular-nums text-slate-600 dark:text-[#BEC9C7] shrink-0">
                       {names.length} {t(lang, 'fish_word')}
                     </span>
                   </div>
@@ -825,20 +825,20 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
       {/* Backup & Restore */}
       <section
         id="more-section-backup"
-        className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 border border-slate-200/80 dark:border-neutral-800 shadow-xs space-y-3"
+        className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-5 border border-[#BEC9C7] dark:border-[#3F4948] shadow-xs space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug">
+          <h2 className="text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug">
             {t(lang, 'backup')}
           </h2>
           {estimatedBackupBytes > 0 && (
-            <span className="text-xs font-semibold text-slate-500 dark:text-neutral-400 tabular-nums">
+            <span className="text-xs font-semibold text-slate-500 dark:text-[#BEC9C7] tabular-nums">
               {t(lang, 'backup_size_label')}: {formatBytes(estimatedBackupBytes)}
             </span>
           )}
         </div>
 
-        <p className="text-xs text-slate-600 dark:text-neutral-400">
+        <p className="text-xs text-slate-600 dark:text-[#BEC9C7]">
           {t(lang, 'backup_last_date')}:{' '}
           <span className="font-semibold text-slate-800 dark:text-neutral-200">
             {settings.lastBackupAt
@@ -871,7 +871,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
           <button
             type="button"
             onClick={handleExportFullBackup}
-            className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#0879d9] text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-[#0667ba] leading-snug text-center"
+            className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#0A5C5A] text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-[#004341] leading-snug text-center"
           >
             <Download className="w-5 h-5 shrink-0" />
             <span className="break-words">{t(lang, 'export')}</span>
@@ -880,7 +880,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="min-h-[48px] px-4 py-3 rounded-2xl bg-slate-100 dark:bg-neutral-900 border border-slate-300 dark:border-neutral-800 text-slate-900 dark:text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-slate-200 dark:hover:bg-neutral-800 leading-snug text-center"
+            className="min-h-[48px] px-4 py-3 rounded-2xl bg-slate-100 dark:bg-[#1D2020] border border-slate-300 dark:border-[#3F4948] text-slate-900 dark:text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-slate-200 dark:hover:bg-[#272B2A] leading-snug text-center"
           >
             <Upload className="w-5 h-5 shrink-0" />
             <span className="break-words">{t(lang, 'restore')}</span>
@@ -897,7 +897,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
         <button
           type="button"
           onClick={handleExportCatalogOnly}
-          className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 text-slate-700 dark:text-neutral-200 font-semibold text-xs sm:text-sm hover:bg-slate-100 dark:hover:bg-neutral-900 leading-snug text-center break-words"
+          className="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] text-slate-700 dark:text-neutral-200 font-semibold text-xs sm:text-sm hover:bg-slate-100 dark:hover:bg-neutral-900 leading-snug text-center break-words"
         >
           {t(lang, 'export_catalog')}
         </button>
@@ -906,11 +906,11 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
       {/* Business & Poster Settings */}
       <section
         id="more-section-settings"
-        className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 border border-slate-200/80 dark:border-neutral-800 shadow-xs space-y-4"
+        className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-5 border border-[#BEC9C7] dark:border-[#3F4948] shadow-xs space-y-4"
       >
         <div className="flex items-center gap-2">
-          <SettingsIcon className="w-5 h-5 shrink-0 text-[#0879d9] dark:text-sky-400" />
-          <h2 className="text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug">
+          <SettingsIcon className="w-5 h-5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
+          <h2 className="text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug">
             {t(lang, 'app_settings')}
           </h2>
         </div>
@@ -918,7 +918,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
         <form onSubmit={handleSettingsSubmit} className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1 leading-snug">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1 leading-snug">
                 {t(lang, 'business_name_ml')}
               </label>
               <input
@@ -927,11 +927,11 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                 onChange={(e) =>
                   setFormSettings((s) => ({ ...s, businessNameMl: e.target.value }))
                 }
-                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-slate-900 dark:text-white text-sm"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-slate-900 dark:text-white text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1 leading-snug">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1 leading-snug">
                 {t(lang, 'business_name_en')}
               </label>
               <input
@@ -940,11 +940,11 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                 onChange={(e) =>
                   setFormSettings((s) => ({ ...s, businessNameEn: e.target.value }))
                 }
-                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-slate-900 dark:text-white text-sm"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-slate-900 dark:text-white text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1 leading-snug">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1 leading-snug">
                 {t(lang, 'whatsapp_group_label')}
               </label>
               <input
@@ -956,11 +956,11 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                     whatsappGroupNameMl: e.target.value,
                   }))
                 }
-                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-slate-900 dark:text-white text-sm"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-slate-900 dark:text-white text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1 leading-snug">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1 leading-snug">
                 {t(lang, 'contact_name_label')}
               </label>
               <input
@@ -969,11 +969,11 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                 onChange={(e) =>
                   setFormSettings((s) => ({ ...s, ownerName: e.target.value }))
                 }
-                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-slate-900 dark:text-white text-sm"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-slate-900 dark:text-white text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1 leading-snug">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1 leading-snug">
                 {t(lang, 'phone_label')}
               </label>
               <input
@@ -982,11 +982,11 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                 onChange={(e) =>
                   setFormSettings((s) => ({ ...s, phoneDisplay: e.target.value }))
                 }
-                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-slate-900 dark:text-white text-sm tabular-nums"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-slate-900 dark:text-white text-sm tabular-nums"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1 leading-snug">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1 leading-snug">
                 {t(lang, 'location_ml')}
               </label>
               <input
@@ -995,11 +995,11 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                 onChange={(e) =>
                   setFormSettings((s) => ({ ...s, locationMl: e.target.value }))
                 }
-                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-slate-900 dark:text-white text-sm"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-slate-900 dark:text-white text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1 leading-snug">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1 leading-snug">
                 {t(lang, 'location_en')}
               </label>
               <input
@@ -1008,11 +1008,11 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                 onChange={(e) =>
                   setFormSettings((s) => ({ ...s, locationEn: e.target.value }))
                 }
-                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-slate-900 dark:text-white text-sm"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-slate-900 dark:text-white text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1 leading-snug">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1 leading-snug">
                 {t(lang, 'poster_lang_label')}
               </label>
               <select
@@ -1023,7 +1023,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                     posterLanguage: e.target.value as PosterLanguageMode,
                   }))
                 }
-                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-slate-900 dark:text-white text-sm"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-slate-900 dark:text-white text-sm"
               >
                 <option value="ml">{t(lang, 'poster_lang_ml')}</option>
                 <option value="en">{t(lang, 'poster_lang_en')}</option>
@@ -1031,7 +1031,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1 leading-snug">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1 leading-snug">
                 {t(lang, 'preferred_bg')}
               </label>
               <select
@@ -1042,7 +1042,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                     defaultBackground: e.target.value as PosterBackground,
                   }))
                 }
-                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-slate-900 dark:text-white text-sm"
+                className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-slate-900 dark:text-white text-sm"
               >
                 <option value="blue-tray">{t(lang, 'blue_tray')}</option>
                 <option value="banana-leaf">{t(lang, 'banana_leaf')}</option>
@@ -1051,7 +1051,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1 leading-snug">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1 leading-snug">
               {t(lang, 'disclaimer_ml')}
             </label>
             <input
@@ -1060,12 +1060,12 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
               onChange={(e) =>
                 setFormSettings((s) => ({ ...s, disclaimerMl: e.target.value }))
               }
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-slate-900 dark:text-white text-sm"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-slate-900 dark:text-white text-sm"
             />
           </div>
 
           {/* Customer View Privacy & Directions */}
-          <div className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-3.5 space-y-2.5">
+          <div className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-3.5 space-y-2.5">
             <label className="flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-neutral-200 cursor-pointer">
               <span>{t(lang, 'show_phone_to_customers')}</span>
               <input
@@ -1077,7 +1077,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                     showPhoneToCustomers: e.target.checked,
                   }))
                 }
-                className="w-5 h-5 accent-[#0879d9]"
+                className="w-5 h-5 accent-[#0A5C5A]"
               />
             </label>
             <label className="flex items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-neutral-200 cursor-pointer">
@@ -1091,11 +1091,11 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                     showDirectionsLink: e.target.checked,
                   }))
                 }
-                className="w-5 h-5 accent-[#0879d9]"
+                className="w-5 h-5 accent-[#0A5C5A]"
               />
             </label>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-neutral-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1">
                 {t(lang, 'maps_url_label')}
               </label>
               <input
@@ -1105,7 +1105,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
                 onChange={(e) =>
                   setFormSettings((s) => ({ ...s, mapsQueryUrl: e.target.value }))
                 }
-                className="w-full min-h-[42px] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white text-xs sm:text-sm"
+                className="w-full min-h-[42px] px-3 py-1.5 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-[#1D2020] text-slate-900 dark:text-white text-xs sm:text-sm"
               />
             </div>
           </div>
@@ -1118,7 +1118,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
 
           <button
             type="submit"
-            className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-[#082d59] dark:bg-[#0879d9] text-white font-bold text-base hover:bg-[#0b3c75] dark:hover:bg-[#0667ba] leading-snug text-center"
+            className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-[#004341] dark:bg-[#0A5C5A] text-white font-bold text-base hover:bg-[#0A5C5A] dark:hover:bg-[#004341] leading-snug text-center"
           >
             {t(lang, 'save')}
           </button>
@@ -1128,7 +1128,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
       {/* Verified Coastal Harbour & Seller Directory */}
       <section
         id="more-section-directory"
-        className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 border border-slate-200/80 dark:border-neutral-800 shadow-xs space-y-3"
+        className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-5 border border-[#BEC9C7] dark:border-[#3F4948] shadow-xs space-y-3"
       >
         <button
           type="button"
@@ -1136,35 +1136,35 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
           className="w-full min-h-[44px] flex items-center justify-between gap-2 text-left"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <Compass className="w-5 h-5 shrink-0 text-[#0879d9] dark:text-sky-400" />
-            <h2 className="text-base sm:text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words">
+            <Compass className="w-5 h-5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
+            <h2 className="text-base sm:text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words">
               {t(lang, 'coastal_dir_title')}
             </h2>
           </div>
-          <span className="text-xs font-semibold text-[#0879d9] dark:text-sky-400 shrink-0 leading-snug">
+          <span className="text-xs font-semibold text-[#0A5C5A] dark:text-[#8ED3CF] shrink-0 leading-snug">
             {showDirectory ? t(lang, 'close') : t(lang, 'view_day')}
           </span>
         </button>
 
         {showDirectory && (
-          <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-neutral-800">
-            <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed break-words">
+          <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-[#3F4948]">
+            <p className="text-xs text-slate-600 dark:text-[#BEC9C7] leading-relaxed break-words">
               {t(lang, 'coastal_dir_disclaimer')} ({COASTAL_DIRECTORY_META.lastUpdated})
             </p>
             <div className="space-y-2">
               {COASTAL_DIRECTORY_ENTRIES.map((entry) => (
                 <div
                   key={entry.id}
-                  className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-3 space-y-1"
+                  className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-3 space-y-1"
                 >
                   <p className="text-sm font-bold text-slate-900 dark:text-white break-words">
                     {lang === 'en' ? entry.nameEn : entry.nameMl}
                   </p>
-                  <p className="text-xs font-semibold text-[#0879d9] dark:text-sky-400 break-words">
+                  <p className="text-xs font-semibold text-[#0A5C5A] dark:text-[#8ED3CF] break-words">
                     {lang === 'en' ? entry.placeEn : entry.placeMl} ·{' '}
                     {lang === 'en' ? entry.typeEn : entry.typeMl}
                   </p>
-                  <p className="text-xs text-slate-600 dark:text-neutral-400 leading-relaxed break-words">
+                  <p className="text-xs text-slate-600 dark:text-[#BEC9C7] leading-relaxed break-words">
                     {lang === 'en' ? entry.notesEn : entry.notesMl}
                   </p>
                   {entry.contactOrSource && (
@@ -1182,7 +1182,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
       {/* Poster Reference Sheet Section */}
       <section
         id="more-section-references"
-        className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 border border-slate-200/80 dark:border-neutral-800 shadow-xs space-y-3"
+        className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-5 border border-[#BEC9C7] dark:border-[#3F4948] shadow-xs space-y-3"
       >
         <button
           type="button"
@@ -1190,22 +1190,22 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
           className="w-full min-h-[44px] flex items-center justify-between gap-2 text-left"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <ImageIcon className="w-5 h-5 shrink-0 text-[#0879d9] dark:text-sky-400" />
-            <h2 className="text-base sm:text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words">
+            <ImageIcon className="w-5 h-5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
+            <h2 className="text-base sm:text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words">
               {t(lang, 'poster_references')}
             </h2>
           </div>
-          <span className="text-xs font-semibold text-[#0879d9] dark:text-sky-400 shrink-0 leading-snug">
+          <span className="text-xs font-semibold text-[#0A5C5A] dark:text-[#8ED3CF] shrink-0 leading-snug">
             {showReferences ? t(lang, 'close') : t(lang, 'view_day')}
           </span>
         </button>
 
         {showReferences && (
-          <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-neutral-800">
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 leading-relaxed break-words">
+          <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-[#3F4948]">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-[#BEC9C7] leading-relaxed break-words">
               {t(lang, 'reference_sheet_caption')}
             </p>
-            <div className="relative w-full aspect-[4/3] rounded-2xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black overflow-hidden flex items-center justify-center">
+            <div className="relative w-full aspect-[4/3] rounded-2xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] overflow-hidden flex items-center justify-center">
               <ResilientFishImage
                 src={REFERENCE_SHEET_PATH}
                 alt={t(lang, 'poster_references')}
@@ -1224,11 +1224,11 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0a0a0a] border border-transparent dark:border-neutral-800 p-6 shadow-2xl space-y-4 pb-safe">
-            <h3 className="text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words">
+          <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-[20px] bg-white dark:bg-[#191C1C] border border-transparent dark:border-[#3F4948] p-6 shadow-2xl space-y-4 pb-safe">
+            <h3 className="text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words">
               {t(lang, 'restore_preview_title')}
             </h3>
-            <div className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-4 text-sm text-slate-800 dark:text-neutral-200 space-y-1.5 tabular-nums">
+            <div className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-4 text-sm text-slate-800 dark:text-neutral-200 space-y-1.5 tabular-nums">
               <p>
                 {restorePreview.fish.length} {t(lang, 'fish_word')}
               </p>
@@ -1246,14 +1246,14 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setRestorePreview(null)}
-                className="flex-1 min-h-[48px] px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-neutral-900 border border-transparent dark:border-neutral-800 text-slate-800 dark:text-neutral-200 font-bold leading-snug text-center"
+                className="flex-1 min-h-[48px] px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-[#1D2020] border border-transparent dark:border-[#3F4948] text-slate-800 dark:text-neutral-200 font-bold leading-snug text-center"
               >
                 {t(lang, 'cancel')}
               </button>
               <button
                 type="button"
                 onClick={handleConfirmRestore}
-                className="flex-1 min-h-[48px] px-3 py-2.5 rounded-2xl bg-[#082d59] dark:bg-[#0879d9] text-white font-bold leading-snug text-center"
+                className="flex-1 min-h-[48px] px-3 py-2.5 rounded-2xl bg-[#004341] dark:bg-[#0A5C5A] text-white font-bold leading-snug text-center"
               >
                 {t(lang, 'restore_confirm_btn')}
               </button>
@@ -1269,7 +1269,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0a0a0a] border border-transparent dark:border-neutral-800 p-6 shadow-2xl space-y-4 pb-safe">
+          <div className="w-full sm:max-w-sm rounded-t-3xl sm:rounded-[20px] bg-white dark:bg-[#191C1C] border border-transparent dark:border-[#3F4948] p-6 shadow-2xl space-y-4 pb-safe">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug break-words">
               {t(lang, 'trash_confirm_empty')}
             </h3>
@@ -1277,7 +1277,7 @@ export const MoreScreen: React.FC<MoreScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmEmptyTrash(false)}
-                className="flex-1 min-h-[48px] px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-neutral-900 text-slate-800 dark:text-neutral-200 border border-transparent dark:border-neutral-800 font-semibold leading-snug text-center"
+                className="flex-1 min-h-[48px] px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-[#1D2020] text-slate-800 dark:text-neutral-200 border border-transparent dark:border-[#3F4948] font-semibold leading-snug text-center"
               >
                 {t(lang, 'cancel')}
               </button>

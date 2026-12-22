@@ -69,7 +69,7 @@ function drawBlueTrayBackground(ctx: CanvasRenderingContext2D) {
   ctx.roundRect(pad, pad, POSTER_W - pad * 2, POSTER_H - pad * 2, 54);
   const rimGrad = ctx.createLinearGradient(0, 0, POSTER_W, POSTER_H);
   rimGrad.addColorStop(0, '#1d8ff0');
-  rimGrad.addColorStop(0.5, '#0879d9');
+  rimGrad.addColorStop(0.5, '#0A5C5A');
   rimGrad.addColorStop(1, '#065aa5');
   ctx.fillStyle = rimGrad;
   ctx.fill();
@@ -495,7 +495,7 @@ export async function renderFishPosterToDataUrl(
     ctx.roundRect(badgeX, badgeY, textW, 78, 22);
     ctx.fill();
 
-    ctx.fillStyle = '#082d59';
+    ctx.fillStyle = '#004341';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(label, POSTER_W / 2, badgeY + 40, textW - 40);
@@ -809,7 +809,7 @@ export async function renderDailyMenuPosterToDataUrl({
 
     // Tile Card Container
     ctx.save();
-    ctx.fillStyle = '#0a1f3d';
+    ctx.fillStyle = '#003736';
     ctx.beginPath();
     ctx.roundRect(x, y, tileW, tileH, 24);
     ctx.fill();
@@ -933,7 +933,7 @@ export async function renderDailyMenuPosterToDataUrl({
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#082d59';
+  ctx.fillStyle = '#004341';
   const footerText =
     lang === 'en'
       ? `Call / WhatsApp: ${settings.phoneDisplay}  •  ${settings.businessNameEn}`

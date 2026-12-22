@@ -45,8 +45,8 @@ export default defineConfig(() => {
           display: 'standalone',
           display_override: ['standalone', 'minimal-ui'],
           orientation: 'portrait',
-          background_color: '#f5f8fc',
-          theme_color: '#082d59',
+          background_color: '#f8faf9',
+          theme_color: '#004341',
           icons: [
             {
               src: `${base}pwa-192x192.png`,
@@ -78,6 +78,7 @@ export default defineConfig(() => {
           globIgnores: [
             'assets/aistudio/**',
             'assets/catalog/**',
+            'assets/**/*.html',
             '**/*.md',
             '**/*.txt',
             '**/*.example',

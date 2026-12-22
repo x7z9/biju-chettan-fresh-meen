@@ -78,7 +78,7 @@ export const ResilientFishImage: React.FC<ResilientFishImageProps> = ({
 
   if (!activeSrc) {
     return (
-      <div className="flex flex-col items-center justify-center gap-1.5 p-3 text-center text-[#43474f] dark:text-neutral-300">
+      <div className="flex flex-col items-center justify-center gap-1.5 p-3 text-center text-[#3F4948] dark:text-[#BEC9C7]">
         <Fish className="w-7 h-7 opacity-40" aria-hidden="true" />
         <span className="text-xs font-semibold leading-snug break-words">
           {fallbackLabel}

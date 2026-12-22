@@ -111,9 +111,9 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
     <div className="pb-24">
       <form
         onSubmit={handleSubmit}
-        className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-6 shadow-xs border border-slate-200/80 dark:border-neutral-800 space-y-5 max-w-2xl mx-auto"
+        className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-6 shadow-xs border border-[#BEC9C7] dark:border-[#3F4948] space-y-5 max-w-2xl mx-auto"
       >
-        <h2 className="text-xl font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words">
+        <h2 className="text-xl font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words">
           {editingFish ? t(lang, 'edit_fish') : t(lang, 'add_fish')}
         </h2>
 
@@ -141,7 +141,7 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
               value={nameMl}
               onChange={(e) => setNameMl(e.target.value)}
               placeholder={t(lang, 'fish_name_ml_placeholder')}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border border-slate-300 dark:border-neutral-800 bg-slate-50 dark:bg-black text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:bg-white dark:focus:bg-[#0a0a0a]"
+              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border border-slate-300 dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:bg-white dark:focus:bg-[#0a0a0a]"
             />
           </div>
 
@@ -159,7 +159,7 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
               value={pronunciation}
               onChange={(e) => setPronunciation(e.target.value)}
               placeholder={t(lang, 'pronunciation_placeholder')}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border border-slate-300 dark:border-neutral-800 bg-slate-50 dark:bg-black text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:bg-white dark:focus:bg-[#0a0a0a]"
+              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border border-slate-300 dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:bg-white dark:focus:bg-[#0a0a0a]"
             />
           </div>
 
@@ -169,7 +169,7 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
               {t(lang, 'add_photo')}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <label className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#0879d9] text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer hover:bg-[#0667ba] leading-snug text-center">
+              <label className="min-h-[48px] px-4 py-3 rounded-2xl bg-[#0A5C5A] text-white font-semibold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer hover:bg-[#004341] leading-snug text-center">
                 <Camera className="w-5 h-5 shrink-0" />
                 <span className="break-words">{t(lang, 'take_photo')}</span>
                 <input
@@ -181,8 +181,8 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
                 />
               </label>
 
-              <label className="min-h-[48px] px-4 py-3 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-[#082d59] dark:text-sky-200 border border-sky-200 dark:border-sky-800 font-semibold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer hover:bg-sky-100 dark:hover:bg-sky-900/60 leading-snug text-center">
-                <ImagePlus className="w-5 h-5 shrink-0 text-[#0879d9] dark:text-sky-400" />
+              <label className="min-h-[48px] px-4 py-3 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-[#004341] dark:text-[#8ED3CF] border border-sky-200 dark:border-sky-800 font-semibold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer hover:bg-sky-100 dark:hover:bg-sky-900/60 leading-snug text-center">
+                <ImagePlus className="w-5 h-5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
                 <span className="break-words">{t(lang, 'choose_photo')}</span>
                 <input
                   type="file"
@@ -199,7 +199,7 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
                 {photos.map((photo) => (
                   <div
                     key={photo.id}
-                    className="relative aspect-[3/4] rounded-2xl bg-slate-100 dark:bg-black overflow-hidden border border-slate-200 dark:border-neutral-800"
+                    className="relative aspect-[3/4] rounded-2xl bg-slate-100 dark:bg-[#111414] overflow-hidden border border-[#BEC9C7] dark:border-[#3F4948]"
                   >
                     <img
                       src={photo.dataUrl}
@@ -225,7 +225,7 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
           <div>
             <label
               htmlFor="fish-name-en"
-              className="block text-sm font-semibold text-slate-700 dark:text-neutral-300 mb-1.5 leading-snug"
+              className="block text-sm font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1.5 leading-snug"
             >
               {t(lang, 'english_name')}
             </label>
@@ -235,14 +235,14 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
               value={nameEn}
               onChange={(e) => setNameEn(e.target.value)}
               placeholder={t(lang, 'english_name_placeholder')}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:bg-white dark:focus:bg-[#0a0a0a]"
+              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:bg-white dark:focus:bg-[#0a0a0a]"
             />
           </div>
 
           <div>
             <label
               htmlFor="fish-note"
-              className="block text-sm font-semibold text-slate-700 dark:text-neutral-300 mb-1.5 leading-snug"
+              className="block text-sm font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1.5 leading-snug"
             >
               {t(lang, 'species_note')}
             </label>
@@ -252,13 +252,13 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
               value={speciesNote}
               onChange={(e) => setSpeciesNote(e.target.value)}
               placeholder={t(lang, 'species_note_placeholder')}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:bg-white dark:focus:bg-[#0a0a0a]"
+              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-base text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:bg-white dark:focus:bg-[#0a0a0a]"
             />
           </div>
 
           {/* Preferred Poster Background */}
           <div>
-            <span className="block text-sm font-semibold text-slate-700 dark:text-neutral-300 mb-1.5 leading-snug">
+            <span className="block text-sm font-semibold text-slate-700 dark:text-[#BEC9C7] mb-1.5 leading-snug">
               {t(lang, 'preferred_bg')}
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -267,8 +267,8 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
                 onClick={() => setPreferredBackground('blue-tray')}
                 className={`min-h-[48px] px-3 py-2.5 rounded-2xl font-semibold text-sm border-2 transition leading-snug text-center break-words ${
                   preferredBackground === 'blue-tray'
-                    ? 'border-[#0879d9] bg-sky-50 dark:bg-sky-950/60 text-[#082d59] dark:text-sky-200'
-                    : 'border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-300'
+                    ? 'border-[#0A5C5A] bg-sky-50 dark:bg-sky-950/60 text-[#004341] dark:text-[#8ED3CF]'
+                    : 'border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-[#1D2020] text-slate-700 dark:text-[#BEC9C7]'
                 }`}
               >
                 {t(lang, 'blue_tray')}
@@ -279,7 +279,7 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
                 className={`min-h-[48px] px-3 py-2.5 rounded-2xl font-semibold text-sm border-2 transition leading-snug text-center break-words ${
                   preferredBackground === 'banana-leaf'
                     ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200'
-                    : 'border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-300'
+                    : 'border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-[#1D2020] text-slate-700 dark:text-[#BEC9C7]'
                 }`}
               >
                 {t(lang, 'banana_leaf')}
@@ -292,14 +292,14 @@ export const AddEditFishScreen: React.FC<AddEditFishScreenProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 min-h-[50px] px-4 py-3 rounded-2xl bg-slate-100 dark:bg-neutral-900 text-slate-800 dark:text-neutral-200 border border-transparent dark:border-neutral-800 font-bold text-base hover:bg-slate-200 dark:hover:bg-neutral-800 leading-snug text-center"
+            className="flex-1 min-h-[50px] px-4 py-3 rounded-2xl bg-slate-100 dark:bg-[#1D2020] text-slate-800 dark:text-neutral-200 border border-transparent dark:border-[#3F4948] font-bold text-base hover:bg-slate-200 dark:hover:bg-[#272B2A] leading-snug text-center"
           >
             {t(lang, 'cancel')}
           </button>
           <button
             type="submit"
             disabled={isSaving}
-            className="flex-1 min-h-[50px] px-4 py-3 rounded-2xl bg-[#082d59] dark:bg-[#0879d9] text-white font-bold text-base hover:bg-[#0b3c75] dark:hover:bg-[#0667ba] disabled:opacity-60 leading-snug text-center"
+            className="flex-1 min-h-[50px] px-4 py-3 rounded-2xl bg-[#004341] dark:bg-[#0A5C5A] text-white font-bold text-base hover:bg-[#0A5C5A] dark:hover:bg-[#004341] disabled:opacity-60 leading-snug text-center"
           >
             {isSaving ? t(lang, 'saving') : t(lang, 'save')}
           </button>

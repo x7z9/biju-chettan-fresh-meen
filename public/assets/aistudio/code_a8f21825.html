@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Catch — Biju Meen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0A3D24',
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8CC',
+        'on-warning-container': '#5C2D00',
+        'light-primary': '#004341',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A5C5A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#AD3319',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE9',
+        'light-on-secondary-container': '#630E00',
+        'light-tertiary': '#5D2F14',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE6',
+        'light-on-tertiary-container': '#341100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF9',
+        'light-on-background': '#191C1C',
+        'light-surface': '#F8FAF9',
+        'light-surface-dim': '#D8DAD9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F3',
+        'light-surface-container': '#ECEEED',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E1E3E2',
+        'light-on-surface': '#191C1C',
+        'light-surface-variant': '#DAE5E3',
+        'light-on-surface-variant': '#3F4948',
+        'light-outline': '#6F7978',
+        'light-outline-variant': '#BEC9C7',
+        'light-inverse-surface': '#2E3131',
+        'light-inverse-on-surface': '#EFF1F0',
+        'light-inverse-primary': '#8ED3CF',
+        'dark-primary': '#8ED3CF',
+        'dark-on-primary': '#003736',
+        'dark-primary-container': '#0A5C5A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB4A4',
+        'dark-on-secondary': '#630E00',
+        'dark-secondary-container': '#8B1A02',
+        'dark-on-secondary-container': '#FFDAD3',
+        'dark-tertiary': '#FEB691',
+        'dark-on-tertiary': '#50240A',
+        'dark-tertiary-container': '#794528',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111414',
+        'dark-on-background': '#E1E3E2',
+        'dark-surface': '#111414',
+        'dark-surface-dim': '#111414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#191C1C',
+        'dark-surface-container': '#1D2020',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#323535',
+        'dark-on-surface': '#E1E3E2',
+        'dark-surface-variant': '#3F4948',
+        'dark-on-surface-variant': '#BEC9C7',
+        'dark-outline': '#899392',
+        'dark-outline-variant': '#3F4948',
+        'dark-inverse-surface': '#E1E3E2',
+        'dark-inverse-on-surface': '#2E3131',
+        'dark-inverse-primary': '#1F6866',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '12px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-enter { animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky App Shell Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">set_meal</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Biju Meen</span>
+          <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Tue, Dec 22 · 8:50 AM</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" class="min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface font-label transition-transform duration-state-change active:scale-95">
+          <span data-design-text-token="label-sm">EN / മ</span>
+        </button>
+        <a href="../customer-storefront/CustomerStorefront.html" aria-label="Preview Customer Storefront" class="w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary flex items-center justify-center transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-24 flex flex-col gap-gutter-md">
+      <section class="animate-enter">
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Add New Catch</h1>
+        <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Register a fresh variety to your catalog and today&#39;s list.</p>
+      </section>
+
+      <form id="new-catch-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md animate-enter">
+
+        <!-- Photo Picker -->
+        <div class="flex items-center gap-gutter-md">
+          <img id="preview-photo" src="/assets/catalog/neymeen.jpg" alt="Selected fish preview" class="w-20 h-20 rounded DEFAULT object-cover border border-light-outline-variant shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Catch Photo</span>
+            <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Upload harbour photo or pick a sample</p>
+            <button type="button" id="cycle-photo-btn" class="self-start min-h-[36px] px-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Switch Sample Photo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Malayalam Name -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Malayalam Name (മലയാളം)</span>
+          <input type="text" placeholder="e.g., ചെമ്പല്ലി" value="ചെമ്പല്ലി" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-lg text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+        </label>
+
+        <!-- English Name -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">English Name</span>
+          <input id="english-name-input" type="text" placeholder="e.g., Red Snapper / Chempalli" value="Chempalli (Red Snapper)" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-lg text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          <span id="name-error" hidden role="alert" class="text-label-sm text-light-error font-label" data-design-text-token="label-sm">Please enter the fish name before saving.</span>
+        </label>
+
+        <!-- Category Selection -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Category</span>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" class="form-cat-chip min-h-[36px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm" aria-pressed="true">
+              <span data-design-text-token="label-sm">Sea Fish</span>
+            </button>
+            <button type="button" class="form-cat-chip min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm" aria-pressed="false">
+              <span data-design-text-token="label-sm">Backwater / River</span>
+            </button>
+            <button type="button" class="form-cat-chip min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm" aria-pressed="false">
+              <span data-design-text-token="label-sm">Prawns &amp; Crabs</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Price & Unit Row -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Price (₹ / kg)</span>
+            <input id="price-input" type="number" inputmode="numeric" value="460" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Default Cut</span>
+            <select class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              <option>Curry Cut</option>
+              <option>Fry Cut</option>
+              <option>Whole Cleaned</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Publish Today Toggle -->
+        <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs border-t border-light-outline-variant">
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Publish to Today&#39;s List</span>
+            <span class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Make visible to customers right away</span>
+          </div>
+          <button id="publish-toggle" type="button" role="switch" aria-checked="true" aria-label="Publish to Today&#39;s List" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+
+        <!-- Primary Submit -->
+        <!-- COMPONENT: button-primary -->
+        <button id="save-catch-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          <span data-design-text-token="label-lg">Save Catch to Catalog</span>
+        </button>
+      </form>
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto h-16 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4 items-center px-gutter-xs" aria-label="Primary navigation">
+      <a href="../today-catch/TodayCatch.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+      </a>
+      <a href="../fish-catalog/FishCatalog.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">set_meal</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Catalog</span>
+      </a>
+      <a href="../new-catch/NewCatch.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-primary">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_circle</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">New Catch</span>
+      </a>
+      <a href="../more-settings/MoreSettings.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </a>
+    </nav>
+
+    <div id="save-toast" hidden role="status" class="fixed top-16 left-1/2 -translate-x-1/2 z-40 px-gutter-lg py-gutter-sm rounded-full bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm shadow-md">
+      Chempalli added to Today&#39;s Catch
+    </div>
+  </div>
+
+  <script data-stitch-original-script="263cba757b4f94a2===../../images/neymeen_kingfish.jpg|||2c6c1986e003ae01===../../images/karimeen_pearlspot.jpg|||d92700832e7395f9===../../images/ayala_mackerel.jpg|||ebefcd1bb116f749===../../images/avoli_pomfret.jpg|||229213e4a82833f8===../../images/chemmeen_prawns.jpg|||ffbbf4efbe867370===../../images/njandu_crab.jpg">
+    (function () {
+      const photos = [
+        '/assets/catalog/neymeen.jpg',
+        '/assets/catalog/karimeen.jpg',
+        '/assets/aistudio/01_kannan_ayala_71e465c3.png',
+        '/assets/catalog/vella_avoli.jpg',
+        '/assets/catalog/karikkadi_chemmeen.jpg',
+        '/assets/catalog/njandu.jpg'
+      ];
+      let idx = 0;
+      document.getElementById('cycle-photo-btn').addEventListener('click', () => {
+        idx = (idx + 1) % photos.length;
+        document.getElementById('preview-photo').src = photos[idx];
+      });
+
+      document.querySelectorAll('.form-cat-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.form-cat-chip').forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', String(active));
+            c.className = active
+              ? 'form-cat-chip min-h-[36px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+              : 'form-cat-chip min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm';
+          });
+        });
+      });
+
+      const pubToggle = document.getElementById('publish-toggle');
+      pubToggle.addEventListener('click', () => {
+        const next = pubToggle.getAttribute('aria-checked') !== 'true';
+        pubToggle.setAttribute('aria-checked', String(next));
+        const thumb = pubToggle.querySelector('span');
+        pubToggle.classList.toggle('bg-light-primary', next);
+        pubToggle.classList.toggle('bg-light-surface-container-highest', !next);
+        thumb.classList.toggle('translate-x-6', next);
+        thumb.classList.toggle('translate-x-1', !next);
+      });
+
+      document.getElementById('save-catch-btn').addEventListener('click', () => {
+        const nameInput = document.getElementById('english-name-input');
+        const err = document.getElementById('name-error');
+        const val = (nameInput.value || '').trim();
+        if (!val) {
+          err.hidden = false;
+          nameInput.focus();
+          return;
+        }
+        err.hidden = true;
+        const t = document.getElementById('save-toast');
+        t.textContent = `${val} added to Today's Catch`;
+        t.hidden = false;
+        setTimeout(() => { t.hidden = true; }, 2200);
+      });
+    })();
+  </script>
+
+
+</body></html>

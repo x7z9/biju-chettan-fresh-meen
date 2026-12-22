@@ -459,7 +459,7 @@ export function renderQrToSvgString(text: string, margin = 4): string | null {
       }
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${full} ${full}" shape-rendering="crispEdges"><rect width="${full}" height="${full}" fill="#ffffff"/><path d="${paths.join('')}" fill="#082d59"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${full} ${full}" shape-rendering="crispEdges"><rect width="${full}" height="${full}" fill="#ffffff"/><path d="${paths.join('')}" fill="#004341"/></svg>`;
 }
 
 export function renderQrToPngDataUrl(text: string, pixelSize = 512): string | null {
@@ -477,7 +477,7 @@ export function renderQrToPngDataUrl(text: string, pixelSize = 512): string | nu
   if (!ctx) return null;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, canvasSize, canvasSize);
-  ctx.fillStyle = '#082d59';
+  ctx.fillStyle = '#004341';
   for (let r = 0; r < matrix.size; r++) {
     for (let c = 0; c < matrix.size; c++) {
       if (matrix.modules[r][c]) {

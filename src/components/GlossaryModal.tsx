@@ -37,26 +37,26 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
       aria-modal="true"
       aria-labelledby="glossary-modal-title"
     >
-      <div className="w-full sm:max-w-xl max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0a0a0a] border border-transparent dark:border-neutral-800 shadow-2xl overflow-hidden">
-        <div className="px-4 py-3.5 border-b border-slate-200 dark:border-neutral-800 flex items-center justify-between gap-2 shrink-0">
+      <div className="w-full sm:max-w-xl max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-[20px] bg-white dark:bg-[#191C1C] border border-transparent dark:border-[#3F4948] shadow-2xl overflow-hidden">
+        <div className="px-4 py-3.5 border-b border-[#BEC9C7] dark:border-[#3F4948] flex items-center justify-between gap-2 shrink-0">
           <h2
             id="glossary-modal-title"
-            className="text-base sm:text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug"
+            className="text-base sm:text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug"
           >
             {t(lang, 'glossary_title')}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[44px] min-h-[44px] rounded-xl text-slate-600 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-neutral-900 flex items-center justify-center shrink-0"
+            className="min-w-[44px] min-h-[44px] rounded-xl text-slate-600 dark:text-[#BEC9C7] hover:bg-slate-100 dark:hover:bg-neutral-900 flex items-center justify-center shrink-0"
             aria-label={t(lang, 'close')}
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-4 border-b border-slate-100 dark:border-neutral-800 shrink-0">
-          <div className="flex items-center w-full rounded-xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 pl-3 pr-1.5 gap-2">
+        <div className="p-4 border-b border-slate-100 dark:border-[#3F4948] shrink-0">
+          <div className="flex items-center w-full rounded-xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] pl-3 pr-1.5 gap-2">
             <Search className="w-4 h-4 text-slate-400 shrink-0 pointer-events-none" />
             <input
               type="search"
@@ -71,7 +71,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                 type="button"
                 onClick={() => setQ('')}
                 aria-label={t(lang, 'clear_search')}
-                className="w-8 h-8 rounded-lg text-slate-500 dark:text-neutral-400 hover:bg-slate-200 dark:hover:bg-neutral-800 flex items-center justify-center shrink-0"
+                className="w-8 h-8 rounded-lg text-slate-500 dark:text-[#BEC9C7] hover:bg-slate-200 dark:hover:bg-[#272B2A] flex items-center justify-center shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -83,7 +83,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
           {filtered.map((fish) => (
             <div
               key={fish.id}
-              className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-3 flex items-start justify-between gap-2"
+              className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-3 flex items-start justify-between gap-2"
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-2 flex-wrap">
@@ -95,22 +95,22 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
                     {fish.nameMl}
                   </h3>
-                  <span className="text-xs font-medium text-slate-600 dark:text-neutral-400">
+                  <span className="text-xs font-medium text-slate-600 dark:text-[#BEC9C7]">
                     ({fish.pronunciationLatin})
                   </span>
                 </div>
                 {fish.nameEn && (
-                  <p className="text-xs text-slate-700 dark:text-neutral-300 mt-0.5">
+                  <p className="text-xs text-slate-700 dark:text-[#BEC9C7] mt-0.5">
                     {fish.nameEn}
                   </p>
                 )}
                 {fish.aliasesMl && fish.aliasesMl.length > 0 && (
-                  <p className="text-[11px] text-slate-500 dark:text-neutral-400 mt-0.5">
+                  <p className="text-[11px] text-slate-500 dark:text-[#BEC9C7] mt-0.5">
                     {fish.aliasesMl.join(' · ')}
                   </p>
                 )}
                 {fish.scientificName && (
-                  <p className="text-[11px] italic text-slate-500 dark:text-neutral-400 mt-0.5">
+                  <p className="text-[11px] italic text-slate-500 dark:text-[#BEC9C7] mt-0.5">
                     {fish.scientificName}
                     {fish.identificationConfidence === 'confirmed'
                       ? ' · Verified'
@@ -124,7 +124,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({
                 type="button"
                 onClick={() => speakPronunciation(fish.pronunciationLatin)}
                 aria-label={t(lang, 'listen_pronunciation')}
-                className="min-w-[40px] min-h-[40px] rounded-xl text-slate-600 dark:text-neutral-300 hover:bg-slate-200 dark:hover:bg-neutral-800 flex items-center justify-center shrink-0"
+                className="min-w-[40px] min-h-[40px] rounded-xl text-slate-600 dark:text-[#BEC9C7] hover:bg-slate-200 dark:hover:bg-[#272B2A] flex items-center justify-center shrink-0"
               >
                 <Volume2 className="w-4 h-4" />
               </button>

@@ -497,7 +497,7 @@ export default function App() {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', isDark ? '#000000' : '#082d59');
+      metaTheme.setAttribute('content', isDark ? '#111414' : '#004341');
     }
   }, [theme]);
 
@@ -1002,15 +1002,15 @@ export default function App() {
   if (urlViewState.isCustomer) {
     if (!snapshotReady) {
       return (
-        <div className="min-h-dvh flex items-center justify-center bg-[#f5f8fc] dark:bg-black text-slate-700 dark:text-neutral-200 p-6">
-          <div className="w-8 h-8 rounded-full border-2 border-[#0879d9] border-t-transparent animate-spin" />
+        <div className="min-h-dvh flex items-center justify-center bg-[#F8FAF9] dark:bg-[#111414] text-[#191C1C] dark:text-[#E1E3E2] p-6">
+          <div className="w-8 h-8 rounded-full border-2 border-[#004341] dark:border-[#8ED3CF] border-t-transparent animate-spin" />
         </div>
       );
     }
     return (
       <Suspense
         fallback={
-          <div className="min-h-dvh flex items-center justify-center bg-[#f5f8fc] dark:bg-black" />
+          <div className="min-h-dvh flex items-center justify-center bg-[#F8FAF9] dark:bg-[#111414]" />
         }
       >
         <CustomerViewScreen
@@ -1052,28 +1052,28 @@ export default function App() {
   const brandShort = t(lang, 'app_short');
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#f5f8fc] dark:bg-black text-slate-900 dark:text-white transition-colors">
-      {/* Compact Frosted Coastal Top App Bar */}
-      <header className="sticky top-0 z-30 bg-white/92 dark:bg-black/95 backdrop-blur-xl text-[#0b1c30] dark:text-white shadow-[0_4px_20px_-4px_rgba(8,45,89,0.08)] border-b border-slate-200/70 dark:border-neutral-800 pt-safe">
-        <div className="max-w-6xl mx-auto px-2.5 sm:px-5 h-14 flex items-center justify-between gap-1.5 sm:gap-2">
-          <div className="flex items-center gap-2 min-w-0">
+    <div className="min-h-dvh flex flex-col bg-[#F8FAF9] dark:bg-[#111414] text-[#191C1C] dark:text-[#E1E3E2] transition-colors">
+      {/* Coastal Crisp Top App Bar */}
+      <header className="sticky top-0 z-30 bg-white dark:bg-[#191C1C] text-[#191C1C] dark:text-[#E1E3E2] border-b border-[#BEC9C7] dark:border-[#3F4948] pt-safe">
+        <div className="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
             <img
               src={BUSINESS_LOGO_PATH}
               alt={brandName}
-              className="w-9 h-9 rounded-full object-cover shrink-0 bg-white ring-2 ring-[#082d59]/15 dark:ring-sky-400/30 shadow-xs"
+              className="w-9 h-9 rounded-full object-cover shrink-0 bg-white border border-[#BEC9C7] dark:border-[#3F4948]"
             />
             <div className="min-w-0">
-              <h1 className="text-xs sm:text-base font-extrabold text-[#082d59] dark:text-sky-300 leading-tight truncate">
+              <h1 className="font-display text-xs sm:text-base font-bold text-[#004341] dark:text-[#8ED3CF] leading-tight truncate">
                 <span className="hidden min-[420px]:inline">{brandName}</span>
                 <span className="min-[420px]:hidden">{brandShort}</span>
               </h1>
-              <p className="text-[10px] sm:text-[11px] font-semibold text-[#0d9488] dark:text-teal-300 leading-tight truncate">
+              <p className="text-[11px] font-semibold text-[#0A5C5A] dark:text-[#BEC9C7] leading-tight truncate">
                 {formatDisplayDate(todayKey, lang)}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <PWAInstallButton lang={lang} variant="header" />
 
             {/* Light / Dark Theme Toggle Button */}
@@ -1087,12 +1087,12 @@ export default function App() {
                 theme === 'dark' ? t(lang, 'theme_light') : t(lang, 'theme_dark')
               }
               aria-pressed={theme === 'dark'}
-              className="min-w-[38px] min-h-[38px] px-2 sm:px-2.5 py-1.5 rounded-full bg-[#eff4ff] hover:bg-[#dce9ff] dark:bg-neutral-900 dark:border dark:border-neutral-700 dark:hover:bg-neutral-800 text-[#082d59] dark:text-white flex items-center justify-center gap-1.5 text-xs font-bold transition shrink-0"
+              className="min-w-[40px] min-h-[40px] px-2.5 py-1.5 rounded-full bg-[#F2F4F3] hover:bg-[#DAE5E3] dark:bg-[#272B2A] border border-[#BEC9C7] dark:border-[#3F4948] dark:hover:bg-[#323535] text-[#004341] dark:text-[#8ED3CF] flex items-center justify-center gap-1.5 text-xs font-semibold transition duration-120 shrink-0"
             >
               {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-[#facc15] shrink-0" />
+                <Sun className="w-4 h-4 text-[#FFE8CC] shrink-0" />
               ) : (
-                <Moon className="w-4 h-4 text-[#082d59] shrink-0" />
+                <Moon className="w-4 h-4 text-[#004341] shrink-0" />
               )}
               <span className="hidden md:inline">
                 {theme === 'dark' ? 'Light' : 'Dark'}
@@ -1101,17 +1101,17 @@ export default function App() {
 
             {/* Clear Bilingual Toggle */}
             <div
-              className="flex items-center p-0.5 bg-[#eff4ff] dark:bg-neutral-900 dark:border dark:border-neutral-800 rounded-full"
+              className="flex items-center p-0.5 bg-[#F2F4F3] dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] rounded-full"
               role="group"
               aria-label={t(lang, 'language')}
             >
               <button
                 type="button"
                 onClick={() => handleLanguageChange('ml')}
-                className={`min-h-[34px] px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition whitespace-nowrap ${
+                className={`min-h-[34px] px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition duration-120 whitespace-nowrap ${
                   lang === 'ml'
-                    ? 'bg-[#082d59] dark:bg-[#0879d9] text-white shadow-xs'
-                    : 'text-slate-600 dark:text-neutral-300 hover:text-[#082d59] dark:hover:text-white'
+                    ? 'bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736]'
+                    : 'text-[#3F4948] dark:text-[#BEC9C7] hover:text-[#004341] dark:hover:text-white'
                 }`}
               >
                 <span className="hidden min-[380px]:inline">മലയാളം</span>
@@ -1120,10 +1120,10 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleLanguageChange('en')}
-                className={`min-h-[34px] px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold transition whitespace-nowrap ${
+                className={`min-h-[34px] px-2 sm:px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition duration-120 whitespace-nowrap ${
                   lang === 'en'
-                    ? 'bg-[#082d59] dark:bg-[#0879d9] text-white shadow-xs'
-                    : 'text-slate-600 dark:text-neutral-300 hover:text-[#082d59] dark:hover:text-white'
+                    ? 'bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736]'
+                    : 'text-[#3F4948] dark:text-[#BEC9C7] hover:text-[#004341] dark:hover:text-white'
                 }`}
               >
                 <span className="hidden min-[380px]:inline">English</span>
@@ -1135,12 +1135,12 @@ export default function App() {
       </header>
 
       {/* Main Content Shell (Side rail on md+, Bottom bar on mobile) */}
-      <div className="flex-1 max-w-6xl w-full mx-auto flex flex-col md:flex-row gap-4 px-2.5 sm:px-5 pt-3 sm:pt-5">
+      <div className="flex-1 max-w-6xl w-full mx-auto flex flex-col md:flex-row gap-4 px-3 sm:px-5 pt-3 sm:pt-5">
         {/* Desktop / Tablet Side Rail */}
         <aside className="hidden md:flex md:flex-col md:w-52 shrink-0 gap-1.5">
           <nav
             aria-label="Primary"
-            className="sticky top-20 rounded-3xl bg-white dark:bg-[#0a0a0a] p-2.5 border border-slate-200/70 dark:border-neutral-800 shadow-[0_4px_20px_-4px_rgba(8,45,89,0.06)] space-y-1"
+            className="sticky top-20 rounded-[20px] bg-white dark:bg-[#191C1C] p-2.5 border border-[#BEC9C7] dark:border-[#3F4948] space-y-1"
           >
             {navItems.map((item) => {
               const active = activeTab === item.id;
@@ -1153,10 +1153,10 @@ export default function App() {
                     setMoreFocusSection(null);
                     setActiveTab(item.id);
                   }}
-                  className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-2xl font-bold text-sm flex items-center gap-3 transition ${
+                  className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-[14px] font-semibold text-sm flex items-center gap-3 transition duration-120 ${
                     active
-                      ? 'bg-[#082d59] dark:bg-[#0879d9] text-white shadow-xs'
-                      : 'text-slate-700 dark:text-neutral-300 hover:bg-[#eff4ff] dark:hover:bg-neutral-900'
+                      ? 'bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736]'
+                      : 'text-[#3F4948] dark:text-[#BEC9C7] hover:bg-[#F2F4F3] dark:hover:bg-[#272B2A]'
                   }`}
                 >
                   {item.icon}
@@ -1170,7 +1170,7 @@ export default function App() {
         {/* Active Screen */}
         <main className="flex-1 min-w-0">
           {!isOnline && (
-            <div className="mb-3 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-amber-900 dark:text-amber-200 flex items-center gap-2">
+            <div className="mb-3 rounded-[16px] bg-[#FFE8CC] dark:bg-[#5C2D00]/45 border border-[#9A4D00]/35 dark:border-[#FDBA74]/40 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#5C2D00] dark:text-[#FFE8CC] flex items-center gap-2">
               <WifiOff className="w-4 h-4 shrink-0" />
               <span>{t(lang, 'offline_ready')}</span>
             </div>
@@ -1179,7 +1179,7 @@ export default function App() {
           {quotaError && (
             <div
               role="alert"
-              className="mb-3 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800 px-4 py-3 text-sm font-semibold text-rose-900 dark:text-rose-200"
+              className="mb-3 rounded-[16px] bg-[#FFDAD6] dark:bg-[#93000A]/50 border border-[#BA1A1A]/40 px-4 py-3 text-sm font-semibold text-[#93000A] dark:text-[#FFDAD6]"
             >
               {t(lang, 'quota_error')}
             </div>
@@ -1192,7 +1192,7 @@ export default function App() {
                   role="status"
                   aria-live="polite"
                   data-testid="undo-toast"
-                  className="pointer-events-auto rounded-2xl bg-slate-900 dark:bg-neutral-900 text-white border border-slate-700 px-3.5 py-2 shadow-xl flex items-center justify-between gap-3"
+                  className="pointer-events-auto rounded-[16px] bg-[#191C1C] dark:bg-[#272B2A] text-white border border-[#3F4948] px-3.5 py-2 flex items-center justify-between gap-3"
                 >
                   <span className="text-xs sm:text-sm font-semibold truncate">
                     {undoState.message}
@@ -1200,7 +1200,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleUndoLastToggle}
-                    className="min-h-[36px] px-3 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1 shrink-0"
+                    className="min-h-[36px] px-3 py-1 rounded-[12px] bg-[#FFE8CC] hover:bg-[#FFD9AD] text-[#5C2D00] font-semibold text-xs flex items-center gap-1 shrink-0"
                   >
                     <RotateCcw className="w-3.5 h-3.5 shrink-0" />
                     <span>{t(lang, 'undo_action')}</span>
@@ -1208,7 +1208,7 @@ export default function App() {
                 </div>
               ) : (
                 saveNotice && (
-                  <div className="self-end rounded-xl bg-[#082d59] dark:bg-[#0879d9] text-white px-3.5 py-2 text-xs font-semibold shadow-lg">
+                  <div className="self-end rounded-[12px] bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] px-3.5 py-2 text-xs font-semibold">
                     {saveNotice}
                   </div>
                 )
@@ -1221,7 +1221,7 @@ export default function App() {
               {[1, 2, 3, 4].map((n) => (
                 <div
                   key={n}
-                  className="aspect-[3/4] rounded-3xl bg-slate-200/70 dark:bg-neutral-900 animate-pulse"
+                  className="aspect-[3/4] rounded-[20px] bg-[#ECEEED] dark:bg-[#1D2020] animate-pulse"
                 />
               ))}
             </div>
@@ -1249,7 +1249,7 @@ export default function App() {
                   {[1, 2].map((n) => (
                     <div
                       key={n}
-                      className="aspect-[3/4] rounded-3xl bg-slate-200/70 dark:bg-neutral-900 animate-pulse"
+                      className="aspect-[3/4] rounded-[20px] bg-[#ECEEED] dark:bg-[#1D2020] animate-pulse"
                     />
                   ))}
                 </div>
@@ -1310,12 +1310,12 @@ export default function App() {
         </main>
       </div>
 
-      {/* Mobile Fixed Frosted Bottom Navigation Bar */}
+      {/* Mobile Fixed Coastal Crisp Bottom Navigation Bar */}
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-black/95 backdrop-blur-xl shadow-[0_-4px_20px_-4px_rgba(8,45,89,0.08)] border-t border-slate-200/70 dark:border-neutral-800 pb-safe"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white dark:bg-[#191C1C] border-t border-[#BEC9C7] dark:border-[#3F4948] pb-safe"
       >
-        <div className="grid grid-cols-4 h-15">
+        <div className="grid grid-cols-4 h-[60px]">
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
@@ -1327,16 +1327,16 @@ export default function App() {
                   setMoreFocusSection(null);
                   setActiveTab(item.id);
                 }}
-                className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition ${
+                className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition duration-120 ${
                   active
-                    ? 'text-[#082d59] dark:text-sky-300'
-                    : 'text-[#43474f] dark:text-neutral-400 hover:text-[#082d59] dark:hover:text-white'
+                    ? 'text-[#004341] dark:text-[#8ED3CF]'
+                    : 'text-[#3F4948] dark:text-[#BEC9C7] hover:text-[#004341] dark:hover:text-white'
                 }`}
               >
                 <span
-                  className={`px-3 py-1 rounded-full transition-colors ${
+                  className={`px-3.5 py-1 rounded-full transition-colors duration-120 ${
                     active
-                      ? 'bg-[#eff4ff] dark:bg-sky-950 text-[#082d59] dark:text-sky-300'
+                      ? 'bg-[#D1F2E1] dark:bg-[#0A5C5A] text-[#004341] dark:text-[#8ED3CF]'
                       : ''
                   }`}
                 >

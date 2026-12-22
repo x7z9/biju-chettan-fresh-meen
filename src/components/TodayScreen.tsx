@@ -123,14 +123,14 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
 
     return (
       <article
-        className={`rounded-2xl sm:rounded-3xl p-2 sm:p-3.5 transition-colors duration-150 flex flex-col justify-between overflow-hidden min-w-0 ${
+        className={`rounded-[20px] p-2 sm:p-3 transition-colors duration-120 flex flex-col justify-between overflow-hidden min-w-0 ${
           isLimited
-            ? 'bg-amber-50/90 dark:bg-amber-950/40 border-2 border-amber-500 dark:border-amber-400 shadow-[0_6px_18px_-4px_rgba(245,158,11,0.2)]'
+            ? 'bg-[#FFE8CC]/45 dark:bg-[#5C2D00]/25 border border-[#9A4D00]/60 dark:border-[#FFB4A4]/50'
             : isAvailable
-              ? 'bg-emerald-50/85 dark:bg-emerald-950/65 border-2 border-[#059669] dark:border-emerald-400 shadow-[0_6px_18px_-4px_rgba(5,150,105,0.2)]'
+              ? 'bg-[#D1F2E1]/40 dark:bg-[#0A3D24]/35 border border-[#146C43]/65 dark:border-[#6EE7B7]/60'
               : isSoldOut
-                ? 'bg-rose-50/60 dark:bg-rose-950/25 border border-rose-300 dark:border-rose-900 shadow-xs'
-                : 'bg-white dark:bg-[#0a0a0a] border border-slate-200/75 dark:border-neutral-800 shadow-[0_4px_14px_-4px_rgba(8,45,89,0.08)]'
+                ? 'bg-[#ECEEED] dark:bg-[#1D2020] border border-[#BA1A1A]/35 dark:border-[#FFB4AB]/35'
+                : 'bg-white dark:bg-[#191C1C] border border-[#BEC9C7] dark:border-[#3F4948]'
         }`}
       >
         <div className="min-w-0">
@@ -146,12 +146,12 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
             )}`}
           >
             <div
-              className={`relative w-full aspect-[3/4] min-h-[140px] rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center transition-colors duration-150 ${
+              className={`relative w-full aspect-[3/4] min-h-[140px] rounded-[12px] overflow-hidden flex items-center justify-center transition-colors duration-120 ${
                 isLimited
-                  ? 'bg-white dark:bg-black border border-amber-400/60'
+                  ? 'bg-white dark:bg-[#111414] border border-[#9A4D00]/40'
                   : isAvailable
-                    ? 'bg-white dark:bg-black border border-[#059669]/40 dark:border-emerald-500/60'
-                    : 'bg-[#eff4ff] dark:bg-black'
+                    ? 'bg-white dark:bg-[#111414] border border-[#146C43]/35 dark:border-[#6EE7B7]/40'
+                    : 'bg-[#F2F4F3] dark:bg-[#111414]'
               }`}
             >
               <ResilientFishImage
@@ -164,19 +164,19 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
               />
 
               {fish.referenceNumber !== null && (
-                <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-[#0a1f3d]/85 text-white text-[10px] font-extrabold tabular-nums">
+                <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-[8px] bg-[#004341]/90 text-white text-[10px] font-mono font-semibold tabular-nums">
                   #{String(fish.referenceNumber).padStart(2, '0')}
                 </span>
               )}
 
               {status !== 'not_listed' && (
                 <span
-                  className={`absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold text-white ${
+                  className={`absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-[8px] text-[10px] font-semibold ${
                     isLimited
-                      ? 'bg-amber-600'
+                      ? 'bg-[#FFE8CC] text-[#5C2D00] border border-[#9A4D00]/30'
                       : isAvailable
-                        ? 'bg-[#059669]'
-                        : 'bg-rose-600'
+                        ? 'bg-[#D1F2E1] text-[#0A3D24] border border-[#146C43]/30'
+                        : 'bg-[#FFDAD6] text-[#93000A] border border-[#BA1A1A]/30'
                   }`}
                 >
                   {t(lang, `status_${status}` as 'status_available')}
@@ -187,12 +187,12 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
 
           {/* Unboxed photo provenance line */}
           <div
-            className={`mt-2 flex items-center justify-between gap-1 text-[11px] font-medium ${
+            className={`mt-2 flex items-center justify-between gap-1 text-[11px] font-semibold ${
               isLimited
-                ? 'text-amber-800 dark:text-amber-300'
+                ? 'text-[#9A4D00] dark:text-[#FDBA74]'
                 : isAvailable
-                  ? 'text-[#059669] dark:text-emerald-300'
-                  : 'text-[#43474f] dark:text-neutral-400'
+                  ? 'text-[#146C43] dark:text-[#6EE7B7]'
+                  : 'text-[#3F4948] dark:text-[#BEC9C7]'
             }`}
           >
             <span className="truncate">
@@ -206,17 +206,17 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
           {/* Malayalam name + Pronunciation Audio Speaker */}
           <div className="mt-1 flex items-start justify-between gap-1">
             <div className="min-w-0 flex-1">
-              <h3 className="text-[15px] sm:text-lg font-extrabold leading-snug break-words text-[#082d59] dark:text-white">
+              <h3 className="font-display text-[15px] sm:text-[17px] font-bold leading-snug break-words text-[#191C1C] dark:text-[#E1E3E2]">
                 {fish.nameMl}
               </h3>
-              <p className="text-xs sm:text-sm leading-snug break-words text-[#43474f] dark:text-neutral-300 font-medium">
+              <p className="text-xs sm:text-[13px] leading-snug break-words text-[#3F4948] dark:text-[#BEC9C7] font-medium">
                 {fish.pronunciationLatin}
               </p>
               {(entry?.priceAmount ||
                 entry?.priceOnCall ||
                 entry?.quantityNote ||
                 entry?.privateNote) && (
-                <p className="text-[11px] font-bold text-[#ea580c] dark:text-orange-300 mt-0.5 truncate tabular-nums">
+                <p className="font-mono text-[12px] font-semibold text-[#AD3319] dark:text-[#FFB4A4] mt-0.5 truncate tabular-nums">
                   {[
                     entry?.priceOnCall
                       ? t(lang, 'price_on_call_label')
@@ -234,7 +234,7 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
             <button
               type="button"
               onClick={() => speakPronunciation(fish.pronunciationLatin)}
-              className="min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center shrink-0 text-[#0d9488] dark:text-teal-300 hover:bg-[#eff4ff] dark:hover:bg-neutral-900 transition"
+              className="min-w-[44px] min-h-[44px] -mr-1.5 rounded-full flex items-center justify-center shrink-0 text-[#004341] dark:text-[#8ED3CF] hover:bg-[#DAE5E3]/70 dark:hover:bg-[#272B2A] transition duration-120"
               aria-label={`${t(lang, 'listen_pronunciation')}: ${fish.pronunciationLatin}`}
               title={t(lang, 'listen_pronunciation')}
             >
@@ -249,14 +249,14 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
             type="button"
             onClick={() => onToggleAvailability(fish.id)}
             aria-pressed={isAvailable}
-            className={`w-full min-h-[44px] px-2.5 py-2 rounded-full font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-[0.98] leading-snug text-center ${
+            className={`w-full min-h-[44px] px-2.5 py-2 rounded-[14px] font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition duration-120 active:scale-[0.98] leading-snug text-center ${
               isLimited
-                ? 'bg-amber-600 text-white shadow-xs hover:bg-amber-700'
+                ? 'bg-[#9A4D00] text-white hover:bg-[#7A3D00]'
                 : isAvailable
-                  ? 'bg-[#059669] text-white shadow-xs hover:bg-emerald-700'
+                  ? 'bg-[#146C43] text-white hover:bg-[#0F5735]'
                   : isSoldOut
-                    ? 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-800'
-                    : 'bg-[#082d59] dark:bg-neutral-900 text-white dark:text-neutral-200 hover:bg-[#0a1f3d] dark:hover:bg-neutral-800 dark:border dark:border-neutral-800'
+                    ? 'bg-[#FFDAD6] dark:bg-[#93000A]/60 text-[#93000A] dark:text-[#FFDAD6] border border-[#BA1A1A]/30'
+                    : 'bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] hover:bg-[#0A5C5A] dark:hover:bg-[#A6DFDC]'
             }`}
           >
             {isAvailable ? (
@@ -280,16 +280,16 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
             <button
               type="button"
               onClick={() => onOpenPosterStudio(fish)}
-              className="min-h-[40px] px-2 py-1.5 rounded-xl bg-[#f0f9ff] dark:bg-sky-950/60 text-[#082d59] dark:text-sky-200 border border-sky-200/80 dark:border-sky-800 hover:bg-sky-100 dark:hover:bg-sky-900/60 font-semibold text-[11px] flex items-center justify-center gap-1 leading-tight text-center"
+              className="min-h-[40px] px-2 py-1.5 rounded-[12px] bg-[#F2F4F3] dark:bg-[#272B2A] text-[#004341] dark:text-[#8ED3CF] border border-[#BEC9C7] dark:border-[#3F4948] hover:bg-[#DAE5E3] dark:hover:bg-[#323535] font-semibold text-[11px] flex items-center justify-center gap-1 leading-tight text-center transition duration-120"
             >
-              <Camera className="w-3.5 h-3.5 shrink-0 text-[#0d9488] dark:text-sky-400" />
+              <Camera className="w-3.5 h-3.5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
               <span className="truncate">{t(lang, 'photo_poster')}</span>
             </button>
 
             <button
               type="button"
               onClick={() => onToggleNoteDrawer(fish.id)}
-              className="min-h-[40px] px-2 py-1.5 rounded-xl bg-[#eff4ff] dark:bg-neutral-900 text-[#082d59] dark:text-neutral-300 hover:bg-[#dce9ff] dark:hover:bg-neutral-800 border border-transparent dark:border-neutral-800 text-[11px] font-semibold flex items-center justify-center gap-1 leading-tight text-center"
+              className="min-h-[40px] px-2 py-1.5 rounded-[12px] bg-[#F2F4F3] dark:bg-[#1D2020] text-[#191C1C] dark:text-[#E1E3E2] hover:bg-[#DAE5E3] dark:hover:bg-[#272B2A] border border-[#BEC9C7] dark:border-[#3F4948] text-[11px] font-semibold flex items-center justify-center gap-1 leading-tight text-center transition duration-120"
               aria-expanded={!!showDetailsDrawer}
             >
               <span className="truncate">{t(lang, 'quick_note_label')}</span>
@@ -303,7 +303,7 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
 
           {/* Expandable 4-State Status, Quantity, Public/Private Notes & Price Drawer */}
           {showDetailsDrawer && (
-            <div className="pt-2 border-t border-slate-200/70 dark:border-neutral-800 space-y-2.5 text-left">
+            <div className="pt-2 border-t border-[#BEC9C7] dark:border-[#3F4948] space-y-2.5 text-left">
               <div className="grid grid-cols-2 gap-1">
                 {(
                   [
@@ -317,10 +317,10 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
                     key={stKey}
                     type="button"
                     onClick={() => onStatusSelect(fish.id, stKey)}
-                    className={`min-h-[36px] px-2 py-1 rounded-lg text-[11px] font-bold border transition ${
+                    className={`min-h-[38px] px-2 py-1 rounded-[10px] text-[11px] font-semibold border transition duration-120 ${
                       status === stKey
-                        ? 'bg-[#082d59] dark:bg-[#0879d9] text-white border-[#082d59] dark:border-[#0879d9]'
-                        : 'bg-white dark:bg-neutral-900 text-[#43474f] dark:text-neutral-300 border-slate-200 dark:border-neutral-800'
+                        ? 'bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] border-[#004341] dark:border-[#8ED3CF]'
+                        : 'bg-white dark:bg-[#191C1C] text-[#3F4948] dark:text-[#BEC9C7] border-[#BEC9C7] dark:border-[#3F4948]'
                     }`}
                   >
                     {stLabel}
@@ -329,7 +329,7 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-[#43474f] dark:text-neutral-400 mb-1">
+                <label className="block text-[11px] font-semibold text-[#3F4948] dark:text-[#BEC9C7] mb-1">
                   {t(lang, 'public_note_label')}
                 </label>
                 <div className="flex flex-wrap gap-1 mb-1.5">
@@ -347,10 +347,10 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
                               publicNote: active ? '' : label,
                             })
                           }
-                          className={`min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-medium border ${
+                          className={`min-h-[34px] px-2.5 py-1 rounded-full text-xs font-semibold border transition duration-120 ${
                             active
-                              ? 'bg-[#082d59] dark:bg-[#0879d9] text-white border-[#082d59] dark:border-[#0879d9]'
-                              : 'bg-[#f5f8fc] dark:bg-neutral-900 text-[#43474f] dark:text-neutral-300 border-slate-200 dark:border-neutral-800'
+                              ? 'bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] border-[#004341] dark:border-[#8ED3CF]'
+                              : 'bg-[#F8FAF9] dark:bg-[#1D2020] text-[#3F4948] dark:text-[#BEC9C7] border-[#BEC9C7] dark:border-[#3F4948]'
                           }`}
                         >
                           {label}
@@ -369,7 +369,7 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
                     })
                   }
                   placeholder={t(lang, 'public_note_placeholder')}
-                  className="w-full min-h-[38px] px-2.5 py-1 rounded-xl border border-slate-200 dark:border-neutral-800 text-xs sm:text-sm text-slate-900 dark:text-white bg-[#f5f8fc] dark:bg-black"
+                  className="w-full min-h-[40px] px-2.5 py-1 rounded-[12px] border border-[#BEC9C7] dark:border-[#3F4948] text-xs sm:text-sm text-[#191C1C] dark:text-[#E1E3E2] bg-[#F8FAF9] dark:bg-[#111414]"
                 />
               </div>
 
@@ -382,7 +382,7 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
                   }
                   placeholder={t(lang, 'quantity_note_placeholder')}
                   aria-label={t(lang, 'quantity_note_label')}
-                  className="w-full min-h-[36px] px-2.5 py-1 rounded-xl border border-slate-200 dark:border-neutral-800 text-xs text-slate-900 dark:text-white bg-[#f5f8fc] dark:bg-black"
+                  className="w-full min-h-[38px] px-2.5 py-1 rounded-[12px] border border-[#BEC9C7] dark:border-[#3F4948] text-xs text-[#191C1C] dark:text-[#E1E3E2] bg-[#F8FAF9] dark:bg-[#111414]"
                 />
                 <input
                   type="text"
@@ -392,13 +392,13 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
                   }
                   placeholder={t(lang, 'source_place_placeholder')}
                   aria-label={t(lang, 'source_place_label')}
-                  className="w-full min-h-[36px] px-2.5 py-1 rounded-xl border border-slate-200 dark:border-neutral-800 text-xs text-slate-900 dark:text-white bg-[#f5f8fc] dark:bg-black"
+                  className="w-full min-h-[38px] px-2.5 py-1 rounded-[12px] border border-[#BEC9C7] dark:border-[#3F4948] text-xs text-[#191C1C] dark:text-[#E1E3E2] bg-[#F8FAF9] dark:bg-[#111414]"
                 />
               </div>
 
               {/* Strictly Local Private Note */}
-              <div className="rounded-xl bg-[#eff4ff] dark:bg-neutral-900/90 border border-slate-200 dark:border-neutral-800 p-2 space-y-1">
-                <label className="flex items-center gap-1 text-[11px] font-bold text-[#082d59] dark:text-neutral-300">
+              <div className="rounded-[12px] bg-[#F2F4F3] dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] p-2 space-y-1">
+                <label className="flex items-center gap-1 text-[11px] font-semibold text-[#004341] dark:text-[#8ED3CF]">
                   <Lock className="w-3 h-3 shrink-0" />
                   <span>{t(lang, 'private_note_label')}</span>
                 </label>
@@ -409,13 +409,13 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
                     onUpdateEntry(fish.id, { privateNote: e.target.value })
                   }
                   placeholder={t(lang, 'private_note_placeholder')}
-                  className="w-full min-h-[36px] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-neutral-700 text-xs text-slate-900 dark:text-white bg-white dark:bg-black"
+                  className="w-full min-h-[38px] px-2.5 py-1 rounded-[10px] border border-[#BEC9C7] dark:border-[#3F4948] text-xs text-[#191C1C] dark:text-[#E1E3E2] bg-white dark:bg-[#111414]"
                 />
               </div>
 
               {includePrices && (
-                <div className="space-y-1.5 pt-1 border-t border-slate-100 dark:border-neutral-800">
-                  <label className="block text-[11px] font-semibold text-[#43474f] dark:text-neutral-400">
+                <div className="space-y-1.5 pt-1 border-t border-[#BEC9C7]/60 dark:border-[#3F4948]">
+                  <label className="block text-[11px] font-semibold text-[#3F4948] dark:text-[#BEC9C7]">
                     {t(lang, 'price_optional')}
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -431,7 +431,7 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
                         })
                       }
                       placeholder={t(lang, 'price_amount_placeholder')}
-                      className="w-full min-h-[40px] px-2.5 py-1 rounded-xl border border-slate-200 dark:border-neutral-800 text-sm font-semibold tabular-nums text-slate-900 dark:text-white bg-[#f5f8fc] dark:bg-black disabled:opacity-50"
+                      className="w-full min-h-[42px] px-2.5 py-1 rounded-[12px] border border-[#BEC9C7] dark:border-[#3F4948] font-mono text-sm font-semibold tabular-nums text-[#191C1C] dark:text-[#E1E3E2] bg-[#F8FAF9] dark:bg-[#111414] disabled:opacity-50"
                     />
                     <select
                       disabled={!!entry?.priceOnCall}
@@ -441,7 +441,7 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
                           priceUnit: e.target.value as PriceUnit,
                         })
                       }
-                      className="w-full min-h-[40px] px-2 py-1 rounded-xl border border-slate-200 dark:border-neutral-800 text-xs font-medium text-slate-800 dark:text-white bg-[#f5f8fc] dark:bg-black disabled:opacity-50"
+                      className="w-full min-h-[42px] px-2 py-1 rounded-[12px] border border-[#BEC9C7] dark:border-[#3F4948] text-xs font-medium text-[#191C1C] dark:text-[#E1E3E2] bg-[#F8FAF9] dark:bg-[#111414] disabled:opacity-50"
                       aria-label={t(lang, 'price')}
                     >
                       <option value="per_kg">{t(lang, 'per_kg')}</option>
@@ -449,7 +449,7 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
                       <option value="per_packet">{t(lang, 'per_packet')}</option>
                     </select>
                   </div>
-                  <label className="flex items-center gap-2 text-[11px] font-medium text-slate-700 dark:text-neutral-300 cursor-pointer pt-0.5">
+                  <label className="flex items-center gap-2 text-[11px] font-medium text-[#191C1C] dark:text-[#E1E3E2] cursor-pointer pt-0.5">
                     <input
                       type="checkbox"
                       checked={!!entry?.priceOnCall}
@@ -458,11 +458,11 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
                           priceOnCall: e.target.checked,
                         })
                       }
-                      className="w-4 h-4 accent-[#0879d9]"
+                      className="w-4 h-4 accent-[#004341]"
                     />
                     <span>{t(lang, 'price_on_call_label')}</span>
                   </label>
-                  <label className="flex items-center gap-2 text-[11px] font-medium text-slate-700 dark:text-neutral-300 cursor-pointer">
+                  <label className="flex items-center gap-2 text-[11px] font-medium text-[#191C1C] dark:text-[#E1E3E2] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={entry?.sharePrice !== false}
@@ -471,7 +471,7 @@ const TodayFishCard: React.FC<TodayFishCardProps> = React.memo(
                           sharePrice: e.target.checked,
                         })
                       }
-                      className="w-4 h-4 accent-[#0879d9]"
+                      className="w-4 h-4 accent-[#004341]"
                     />
                     <span>{t(lang, 'share_this_price')}</span>
                   </label>
@@ -662,36 +662,36 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
   const lastUpdatedStr = formatTimeShort(dailyRecord.updatedAt);
 
   return (
-    <div className="space-y-3 pb-32">
+    <div className="space-y-3 pb-36 md:pb-24">
       {/* Coastal Harbor Freshness & Desk Controls Card */}
-      <section className="rounded-2xl bg-white dark:bg-[#0a0a0a] p-3 sm:p-4 shadow-[0_2px_14px_-4px_rgba(8,45,89,0.08)] border border-slate-200/70 dark:border-neutral-800 space-y-2.5">
+      <section className="rounded-[20px] bg-white dark:bg-[#191C1C] p-3 sm:p-4 border border-[#BEC9C7] dark:border-[#3F4948] space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-start gap-2.5 min-w-0 flex-1">
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#ccfbf1] dark:bg-teal-950 text-[#0d9488] dark:text-teal-300 shrink-0 mt-0.5">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#D1F2E1] dark:bg-[#0A3D24] text-[#004341] dark:text-[#8ED3CF] shrink-0 mt-0.5">
               <ShieldCheck className="w-4 h-4" />
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex items-baseline gap-2 flex-wrap">
-                <h2 className="text-base sm:text-lg font-extrabold text-[#082d59] dark:text-sky-300 leading-tight">
+                <h2 className="font-display text-lg sm:text-xl font-bold text-[#191C1C] dark:text-[#E1E3E2] leading-tight">
                   {t(lang, 'today_fish')}
                 </h2>
-                <span className="text-[11px] font-bold text-[#059669] dark:text-emerald-400">
+                <span className="text-[11px] font-semibold text-[#146C43] dark:text-[#6EE7B7]">
                   {t(lang, 'harbor_fresh_badge')}
                 </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-[#43474f] dark:text-neutral-400 tabular-nums mt-0.5">
+              <p className="text-[11px] sm:text-xs text-[#3F4948] dark:text-[#BEC9C7] tabular-nums mt-0.5">
                 {formatDisplayDate(dailyRecord.dateKey, lang)}
                 {lastUpdatedStr
                   ? ` · ${t(lang, 'last_updated_label')} ${lastUpdatedStr}`
                   : ''}
                 {' · '}
-                <strong className="text-[#059669] dark:text-emerald-400">
+                <strong className="font-mono text-[#146C43] dark:text-[#6EE7B7]">
                   {t(lang, 'status_available')} {counts.available}
                 </strong>
                 {counts.limited > 0 && (
                   <>
                     {' · '}
-                    <strong className="text-amber-700 dark:text-amber-300">
+                    <strong className="font-mono text-[#9A4D00] dark:text-[#FDBA74]">
                       {t(lang, 'status_limited')} {counts.limited}
                     </strong>
                   </>
@@ -699,7 +699,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                 {counts.soldOut > 0 && (
                   <>
                     {' · '}
-                    <strong className="text-rose-700 dark:text-rose-400">
+                    <strong className="font-mono text-[#BA1A1A] dark:text-[#FFB4AB]">
                       {t(lang, 'status_sold_out')} {counts.soldOut}
                     </strong>
                   </>
@@ -713,20 +713,20 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
             onClick={() => onToggleIncludePrices(!dailyRecord.includePrices)}
             aria-pressed={dailyRecord.includePrices}
             title={t(lang, 'include_prices')}
-            className={`min-h-[38px] px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap shrink-0 ${
+            className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition duration-120 whitespace-nowrap shrink-0 border ${
               dailyRecord.includePrices
-                ? 'bg-[#082d59] dark:bg-[#0879d9] text-white shadow-xs'
-                : 'bg-[#eff4ff] dark:bg-neutral-900 text-[#082d59] dark:text-neutral-200 border border-slate-200/80 dark:border-neutral-800 hover:bg-[#dce9ff] dark:hover:bg-neutral-800'
+                ? 'bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] border-[#004341] dark:border-[#8ED3CF]'
+                : 'bg-[#F2F4F3] dark:bg-[#1D2020] text-[#004341] dark:text-[#E1E3E2] border-[#BEC9C7] dark:border-[#3F4948] hover:bg-[#DAE5E3] dark:hover:bg-[#272B2A]'
             }`}
           >
             <Tag className="w-3.5 h-3.5 shrink-0" />
             <span>{t(lang, 'price_short')}</span>
-            <span>{dailyRecord.includePrices ? 'ON' : 'OFF'}</span>
+            <span className="font-mono">{dailyRecord.includePrices ? 'ON' : 'OFF'}</span>
           </button>
         </div>
 
         {/* Interactive Status Segmented Bar */}
-        <div className="flex items-center gap-1 p-1 bg-[#eff4ff] dark:bg-neutral-900 rounded-2xl overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-1 p-1 bg-[#F2F4F3] dark:bg-[#1D2020] rounded-[14px] overflow-x-auto no-scrollbar border border-[#BEC9C7]/60 dark:border-[#3F4948]">
           {(
             [
               ['all', `${t(lang, 'filter_all')} (${fishList.length})`],
@@ -739,10 +739,10 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
               key={key}
               type="button"
               onClick={() => setFilter(key)}
-              className={`min-h-[34px] px-3 py-1 rounded-xl text-[11px] sm:text-xs font-bold transition whitespace-nowrap tabular-nums shrink-0 ${
+              className={`min-h-[38px] px-3 py-1 rounded-[10px] text-[12px] font-semibold transition duration-120 whitespace-nowrap font-mono tabular-nums shrink-0 ${
                 filter === key
-                  ? 'bg-white dark:bg-neutral-800 text-[#082d59] dark:text-white shadow-xs'
-                  : 'text-[#43474f] dark:text-neutral-300 hover:text-[#082d59] dark:hover:text-white'
+                  ? 'bg-white dark:bg-[#272B2A] text-[#004341] dark:text-[#8ED3CF] border border-[#BEC9C7] dark:border-[#3F4948]'
+                  : 'text-[#3F4948] dark:text-[#BEC9C7] hover:text-[#004341] dark:hover:text-white border border-transparent'
               }`}
             >
               {label}
@@ -751,10 +751,10 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
         </div>
       </section>
 
-      {/* Elevated Pill Search Bar + Catch Category Chips */}
+      {/* Search Bar + Catch Category Chips */}
       <section className="space-y-2">
-        <div className="flex items-center w-full bg-white dark:bg-[#0a0a0a] rounded-full shadow-[0_2px_12px_-3px_rgba(8,45,89,0.08)] border border-slate-200/70 dark:border-neutral-800 pl-3.5 pr-1.5 gap-2">
-          <Search className="w-4 h-4 text-slate-400 dark:text-neutral-500 shrink-0 pointer-events-none" />
+        <div className="flex items-center w-full bg-white dark:bg-[#191C1C] rounded-full border border-[#BEC9C7] dark:border-[#3F4948] pl-3.5 pr-1.5 gap-2">
+          <Search className="w-4 h-4 text-[#6F7978] dark:text-[#899392] shrink-0 pointer-events-none" />
           <input
             type="search"
             value={searchQuery}
@@ -767,7 +767,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                 : t(lang, 'universal_search_placeholder')
             }
             aria-label={t(lang, 'universal_search_placeholder')}
-            className="flex-1 min-w-0 h-11 bg-transparent text-sm text-[#0b1c30] dark:text-white placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            className="flex-1 min-w-0 h-11 bg-transparent text-sm text-[#191C1C] dark:text-[#E1E3E2] placeholder:text-[#6F7978] dark:placeholder:text-[#899392] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
           />
           {(hasSearch || speechRecSupported) && (
             <div className="flex items-center gap-1 shrink-0">
@@ -776,7 +776,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label={t(lang, 'clear_search')}
-                  className="w-8 h-8 rounded-full text-slate-500 dark:text-neutral-400 hover:bg-[#eff4ff] dark:hover:bg-neutral-800 flex items-center justify-center shrink-0"
+                  className="w-9 h-9 rounded-full text-[#3F4948] dark:text-[#BEC9C7] hover:bg-[#DAE5E3] dark:hover:bg-[#272B2A] flex items-center justify-center shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -787,10 +787,10 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                   onClick={handleVoiceToggle}
                   aria-label={t(lang, 'voice_search')}
                   title={t(lang, 'voice_search')}
-                  className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition ${
+                  className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition duration-120 ${
                     listening
-                      ? 'bg-rose-600 text-white'
-                      : 'bg-[#eff4ff] dark:bg-neutral-900 text-[#082d59] dark:text-sky-300 hover:bg-[#dce9ff] dark:hover:bg-neutral-800'
+                      ? 'bg-[#AD3319] text-white'
+                      : 'bg-[#F2F4F3] dark:bg-[#272B2A] text-[#004341] dark:text-[#8ED3CF] hover:bg-[#DAE5E3] dark:hover:bg-[#323535]'
                   }`}
                 >
                   {listening ? (
@@ -820,18 +820,18 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                 key={catKey}
                 type="button"
                 onClick={() => setCategoryFilter(catKey)}
-                className={`min-h-[36px] shrink-0 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition shadow-xs tabular-nums ${
+                className={`min-h-[38px] shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition duration-120 tabular-nums border ${
                   active
-                    ? 'bg-[#082d59] dark:bg-[#0879d9] text-white'
-                    : 'bg-white dark:bg-[#0a0a0a] text-[#43474f] dark:text-neutral-300 border border-slate-200/70 dark:border-neutral-800 hover:bg-[#eff4ff] dark:hover:bg-neutral-900'
+                    ? 'bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] border-[#004341] dark:border-[#8ED3CF]'
+                    : 'bg-white dark:bg-[#191C1C] text-[#3F4948] dark:text-[#BEC9C7] border-[#BEC9C7] dark:border-[#3F4948] hover:bg-[#F2F4F3] dark:hover:bg-[#272B2A]'
                 }`}
               >
                 <span>{catLabel}</span>
                 <span
-                  className={`px-1.5 py-0.5 rounded-full text-[10px] leading-none ${
+                  className={`font-mono px-1.5 py-0.5 rounded-full text-[11px] leading-none ${
                     active
-                      ? 'bg-white/20 text-white'
-                      : 'bg-[#eff4ff] dark:bg-neutral-900 text-[#082d59] dark:text-neutral-300'
+                      ? 'bg-white/20 dark:bg-[#003736]/15 text-white dark:text-[#003736]'
+                      : 'bg-[#F2F4F3] dark:bg-[#272B2A] text-[#004341] dark:text-[#8ED3CF]'
                   }`}
                 >
                   {catCount}
@@ -844,12 +844,12 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
         {/* Quick Bulk Select All / Deselect All Controls */}
         {displayedFish.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-            <span className="text-[11px] sm:text-xs font-bold text-[#43474f] dark:text-neutral-300 tabular-nums">
+            <span className="text-xs font-semibold text-[#3F4948] dark:text-[#BEC9C7] tabular-nums">
               {t(lang, 'available_count')}:{' '}
-              <strong className="text-[#059669] dark:text-emerald-400">
+              <strong className="font-mono text-[#146C43] dark:text-[#6EE7B7]">
                 {displayedSelectionStats.selected}
               </strong>
-              /{displayedFish.length}
+              <span className="font-mono">/{displayedFish.length}</span>
             </span>
             <div className="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
               <button
@@ -862,9 +862,9 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                     true
                   )
                 }
-                className="min-h-[36px] px-2.5 sm:px-3 py-1 rounded-full bg-[#eff4ff] hover:bg-[#dce9ff] dark:bg-neutral-900 dark:hover:bg-neutral-800 border border-[#082d59]/15 dark:border-neutral-700 text-[#082d59] dark:text-sky-300 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-45 disabled:pointer-events-none whitespace-nowrap"
+                className="min-h-[40px] px-3 py-1 rounded-full bg-[#D1F2E1] hover:bg-[#BBEAD2] dark:bg-[#0A3D24] dark:hover:bg-[#0F5232] border border-[#146C43]/30 dark:border-[#6EE7B7]/35 text-[#0A3D24] dark:text-[#D1F2E1] text-xs font-semibold flex items-center gap-1.5 transition duration-120 disabled:opacity-45 disabled:pointer-events-none whitespace-nowrap"
               >
-                <Check className="w-3.5 h-3.5 shrink-0 text-[#059669] dark:text-emerald-400" />
+                <Check className="w-3.5 h-3.5 shrink-0" />
                 <span>{t(lang, 'select_all')}</span>
               </button>
               <button
@@ -877,7 +877,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                     false
                   )
                 }
-                className="min-h-[36px] px-2.5 sm:px-3 py-1 rounded-full bg-slate-100 hover:bg-rose-50 dark:bg-neutral-900 dark:hover:bg-rose-950/50 border border-slate-200 dark:border-neutral-800 text-[#43474f] hover:text-rose-700 dark:text-neutral-300 dark:hover:text-rose-300 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-45 disabled:pointer-events-none whitespace-nowrap"
+                className="min-h-[40px] px-3 py-1 rounded-full bg-[#F2F4F3] hover:bg-[#FFEDE9] dark:bg-[#1D2020] dark:hover:bg-[#8B1A02]/50 border border-[#BEC9C7] dark:border-[#3F4948] text-[#3F4948] hover:text-[#AD3319] dark:text-[#BEC9C7] dark:hover:text-[#FFB4A4] text-xs font-semibold flex items-center gap-1.5 transition duration-120 disabled:opacity-45 disabled:pointer-events-none whitespace-nowrap"
               >
                 <X className="w-3.5 h-3.5 shrink-0" />
                 <span>{t(lang, 'deselect_all')}</span>
@@ -890,8 +890,8 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
         {hasSearch && (
           <div className="space-y-2 pt-0.5">
             {searchOutput.spellSuggestions.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-1.5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/80 px-3 py-2 text-xs">
-                <span className="inline-flex items-center gap-1 font-semibold text-amber-900 dark:text-amber-200">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-[16px] bg-[#FFE8CC] dark:bg-[#5C2D00]/40 border border-[#9A4D00]/30 dark:border-[#FDBA74]/40 px-3 py-2 text-xs">
+                <span className="inline-flex items-center gap-1 font-semibold text-[#5C2D00] dark:text-[#FFE8CC]">
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   <span>{t(lang, 'did_you_mean')}:</span>
                 </span>
@@ -900,7 +900,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                     key={`${s.originalToken}_${s.suggested}`}
                     type="button"
                     onClick={() => setSearchQuery(s.replacedQuery)}
-                    className="px-2.5 py-0.5 rounded-full bg-white dark:bg-neutral-900 border border-amber-300 dark:border-amber-700 text-[#082d59] dark:text-sky-300 font-bold hover:bg-amber-100 dark:hover:bg-neutral-800 transition"
+                    className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#191C1C] border border-[#9A4D00]/35 text-[#004341] dark:text-[#8ED3CF] font-semibold hover:bg-[#F2F4F3] dark:hover:bg-[#272B2A] transition duration-120"
                   >
                     {s.suggested}
                   </button>
@@ -908,7 +908,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
               </div>
             ) : (
               searchOutput.isValidKnownQuery && (
-                <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#059669] dark:text-emerald-400 px-1">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#146C43] dark:text-[#6EE7B7] px-1">
                   <Check className="w-3.5 h-3.5 shrink-0" />
                   <span>{t(lang, 'spell_exact_match')}</span>
                 </div>
@@ -916,8 +916,8 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
             )}
 
             {searchOutput.appResults.length > 0 && (
-              <div className="rounded-2xl bg-white dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-neutral-800 p-2.5 space-y-1.5 shadow-xs">
-                <p className="text-[11px] font-bold text-[#43474f] dark:text-neutral-400 px-1">
+              <div className="rounded-[20px] bg-white dark:bg-[#191C1C] border border-[#BEC9C7] dark:border-[#3F4948] p-2.5 space-y-1.5">
+                <p className="text-[11px] font-semibold text-[#3F4948] dark:text-[#BEC9C7] px-1">
                   {t(lang, 'app_matches_title')}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -928,19 +928,19 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                       onClick={() => {
                         if (res.target) onNavigateFromSearch(res.target);
                       }}
-                      className="w-full text-left px-3 py-2 rounded-xl bg-[#f5f8fc] dark:bg-black border border-slate-200/70 dark:border-neutral-800 hover:border-[#0879d9] dark:hover:border-sky-500 flex items-center justify-between gap-2 transition"
+                      className="w-full text-left px-3 py-2 rounded-[12px] bg-[#F8FAF9] dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] hover:border-[#004341] dark:hover:border-[#8ED3CF] flex items-center justify-between gap-2 transition duration-120"
                     >
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-[#082d59] dark:text-white truncate">
+                        <p className="text-xs font-semibold text-[#191C1C] dark:text-[#E1E3E2] truncate">
                           {res.title}
                         </p>
                         {res.subtitle && (
-                          <p className="text-[11px] text-[#43474f] dark:text-neutral-400 truncate">
+                          <p className="text-[11px] text-[#3F4948] dark:text-[#BEC9C7] truncate">
                             {res.subtitle}
                           </p>
                         )}
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#0d9488] dark:text-sky-400" />
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[#004341] dark:text-[#8ED3CF]" />
                     </button>
                   ))}
                 </div>
@@ -950,24 +950,24 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
         )}
       </section>
 
-      {/* Sea Teal Cleaning & Cutting Service Highlight */}
-      <section className="flex items-center justify-between gap-2 bg-[#ccfbf1]/75 dark:bg-teal-950/45 text-[#005049] dark:text-teal-200 rounded-2xl px-3.5 py-2.5 border border-[#0d9488]/20 dark:border-teal-800/60">
+      {/* Coastal Cleaning & Cutting Service Highlight */}
+      <section className="flex items-center justify-between gap-2 bg-[#DAE5E3]/70 dark:bg-[#0A5C5A]/25 text-[#004341] dark:text-[#8ED3CF] rounded-[16px] px-3.5 py-2.5 border border-[#BEC9C7] dark:border-[#3F4948]">
         <div className="flex items-center gap-2 min-w-0">
-          <Utensils className="w-4 h-4 shrink-0 text-[#0d9488] dark:text-teal-300" />
-          <span className="text-xs font-bold truncate">
+          <Utensils className="w-4 h-4 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
+          <span className="text-xs font-semibold truncate">
             {t(lang, 'cleaning_service_banner')}
           </span>
         </div>
-        <span className="text-[11px] font-extrabold text-[#059669] dark:text-emerald-300 shrink-0">
+        <span className="text-[11px] font-semibold text-[#146C43] dark:text-[#6EE7B7] shrink-0">
           {t(lang, 'natural_fresh_tag')}
         </span>
       </section>
 
-      {/* Fish Product Grid (Exact Stored Order #01-#32, Never Shuffled) */}
+      {/* Fish Product Grid (Exact Stored Order, Never Shuffled) */}
       {displayedFish.length === 0 ? (
         hasSearch && searchOutput.appResults.length > 0 ? null : (
-          <div className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-6 sm:p-8 text-center border border-slate-200/80 dark:border-neutral-800 space-y-3 shadow-xs">
-            <p className="text-sm sm:text-base font-semibold text-[#43474f] dark:text-neutral-300">
+          <div className="rounded-[20px] bg-white dark:bg-[#191C1C] p-6 sm:p-8 text-center border border-[#BEC9C7] dark:border-[#3F4948] space-y-3">
+            <p className="text-sm sm:text-base font-semibold text-[#3F4948] dark:text-[#BEC9C7]">
               {hasSearch ? t(lang, 'no_search_results') : t(lang, 'no_fish')}
             </p>
             <button
@@ -979,14 +979,14 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                   setCategoryFilter('all');
                 }
               }}
-              className="min-h-[42px] px-5 py-2 rounded-full bg-[#082d59] dark:bg-[#0879d9] text-white font-bold text-sm"
+              className="min-h-[44px] px-5 py-2 rounded-[14px] bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] font-semibold text-sm"
             >
               {hasSearch ? t(lang, 'clear_search') : t(lang, 'filter_all')}
             </button>
           </div>
         )
       ) : (
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
           {displayedFish.map((fish, idx) => (
             <TodayFishCard
               key={fish.id}
@@ -1007,16 +1007,16 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
         </div>
       )}
 
-      {/* Floating Frosted Glass Share & Customer Snapshot Action Dock */}
-      <div className="sticky bottom-18 md:bottom-4 z-20 pt-2">
-        <div className="bg-white/95 dark:bg-black/95 backdrop-blur-xl p-1.5 rounded-2xl sm:rounded-full shadow-[0_10px_25px_-5px_rgba(8,45,89,0.18)] border border-slate-200/80 dark:border-neutral-800 grid grid-cols-1 min-[420px]:grid-cols-2 gap-1.5">
+      {/* Docked Share & Customer Snapshot Action Bar (sits cleanly above bottom nav) */}
+      <div className="sticky bottom-[68px] md:bottom-4 z-20 pt-2">
+        <div className="bg-white dark:bg-[#191C1C] p-1.5 rounded-[18px] border border-[#BEC9C7] dark:border-[#3F4948] grid grid-cols-1 min-[420px]:grid-cols-2 gap-1.5">
           <button
             type="button"
             onClick={() => triggerShareAction('whatsapp')}
-            className="w-full min-h-[48px] px-4 py-2.5 rounded-xl sm:rounded-full bg-[#082d59] dark:bg-[#0879d9] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.99] transition"
+            className="w-full min-h-[48px] px-4 py-2.5 rounded-[14px] bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] font-semibold text-sm flex items-center justify-center gap-2 hover:bg-[#0A5C5A] dark:hover:bg-[#A6DFDC] active:scale-[0.99] transition duration-120"
           >
-            <Share2 className="w-4 h-4 shrink-0 text-[#facc15]" />
-            <span className="truncate">
+            <Share2 className="w-4 h-4 shrink-0" />
+            <span className="truncate font-mono">
               {t(lang, 'share_today')}
               {counts.activeTotal > 0 ? ` (${counts.activeTotal})` : ''}
             </span>
@@ -1025,7 +1025,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
           <button
             type="button"
             onClick={() => triggerShareAction('customer')}
-            className="w-full min-h-[48px] px-4 py-2.5 rounded-xl sm:rounded-full bg-[#059669] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm hover:bg-emerald-700 active:scale-[0.99] transition"
+            className="w-full min-h-[48px] px-4 py-2.5 rounded-[14px] bg-[#146C43] hover:bg-[#0F5735] text-white font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.99] transition duration-120"
           >
             <ExternalLink className="w-4 h-4 shrink-0" />
             <span className="truncate">{t(lang, 'share_customer_view')}</span>
@@ -1036,22 +1036,22 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
       {/* Confirm Warning Dialog when 0 Fish are Selected */}
       {emptyConfirmTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-xs p-0 sm:p-4"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0a0a0a] border border-transparent dark:border-neutral-800 p-6 shadow-2xl space-y-4 pb-safe">
-            <h3 className="text-lg font-bold text-[#082d59] dark:text-white leading-snug">
+          <div className="w-full sm:max-w-sm rounded-t-[24px] sm:rounded-[20px] bg-white dark:bg-[#191C1C] border border-[#BEC9C7] dark:border-[#3F4948] p-6 space-y-4 pb-safe">
+            <h3 className="font-display text-lg font-bold text-[#191C1C] dark:text-[#E1E3E2] leading-snug">
               {t(lang, 'no_stock_confirm_title')}
             </h3>
-            <p className="text-sm text-[#43474f] dark:text-neutral-300 leading-relaxed">
+            <p className="text-sm text-[#3F4948] dark:text-[#BEC9C7] leading-relaxed">
               {t(lang, 'no_stock_confirm_body')}
             </p>
             <div className="flex gap-3">
               <button
                 type="button"
                 onClick={() => setEmptyConfirmTarget(null)}
-                className="flex-1 min-h-[48px] px-3 py-2.5 rounded-full bg-[#eff4ff] dark:bg-neutral-900 text-[#082d59] dark:text-neutral-200 font-bold"
+                className="flex-1 min-h-[48px] px-3 py-2.5 rounded-[14px] bg-[#F2F4F3] dark:bg-[#272B2A] border border-[#BEC9C7] dark:border-[#3F4948] text-[#191C1C] dark:text-[#E1E3E2] font-semibold"
               >
                 {t(lang, 'cancel')}
               </button>
@@ -1063,7 +1063,7 @@ export const TodayScreen: React.FC<TodayScreenProps> = ({
                   if (dest === 'whatsapp') onOpenShareList();
                   else onOpenCustomerSnapshot();
                 }}
-                className="flex-1 min-h-[48px] px-3 py-2.5 rounded-full bg-[#082d59] dark:bg-[#0879d9] text-white font-bold"
+                className="flex-1 min-h-[48px] px-3 py-2.5 rounded-[14px] bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] font-semibold"
               >
                 {t(lang, 'proceed_anyway')}
               </button>

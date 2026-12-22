@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fish Catalog — Biju Meen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0A3D24',
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8CC',
+        'on-warning-container': '#5C2D00',
+        'light-primary': '#004341',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A5C5A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#AD3319',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE9',
+        'light-on-secondary-container': '#630E00',
+        'light-tertiary': '#5D2F14',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE6',
+        'light-on-tertiary-container': '#341100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF9',
+        'light-on-background': '#191C1C',
+        'light-surface': '#F8FAF9',
+        'light-surface-dim': '#D8DAD9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F3',
+        'light-surface-container': '#ECEEED',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E1E3E2',
+        'light-on-surface': '#191C1C',
+        'light-surface-variant': '#DAE5E3',
+        'light-on-surface-variant': '#3F4948',
+        'light-outline': '#6F7978',
+        'light-outline-variant': '#BEC9C7',
+        'light-inverse-surface': '#2E3131',
+        'light-inverse-on-surface': '#EFF1F0',
+        'light-inverse-primary': '#8ED3CF',
+        'dark-primary': '#8ED3CF',
+        'dark-on-primary': '#003736',
+        'dark-primary-container': '#0A5C5A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB4A4',
+        'dark-on-secondary': '#630E00',
+        'dark-secondary-container': '#8B1A02',
+        'dark-on-secondary-container': '#FFDAD3',
+        'dark-tertiary': '#FEB691',
+        'dark-on-tertiary': '#50240A',
+        'dark-tertiary-container': '#794528',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111414',
+        'dark-on-background': '#E1E3E2',
+        'dark-surface': '#111414',
+        'dark-surface-dim': '#111414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#191C1C',
+        'dark-surface-container': '#1D2020',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#323535',
+        'dark-on-surface': '#E1E3E2',
+        'dark-surface-variant': '#3F4948',
+        'dark-on-surface-variant': '#BEC9C7',
+        'dark-outline': '#899392',
+        'dark-outline-variant': '#3F4948',
+        'dark-inverse-surface': '#E1E3E2',
+        'dark-inverse-on-surface': '#2E3131',
+        'dark-inverse-primary': '#1F6866',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '12px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-enter { animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky App Shell Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">set_meal</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Biju Meen</span>
+          <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Tue, Dec 22 · 8:50 AM</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" class="min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface font-label transition-transform duration-state-change active:scale-95">
+          <span data-design-text-token="label-sm">EN / മ</span>
+        </button>
+        <a href="../customer-storefront/CustomerStorefront.html" aria-label="Preview Customer Storefront" class="w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary flex items-center justify-center transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Catalog Header & Bulk Controls -->
+      <section class="flex items-center justify-between gap-gutter-sm animate-enter">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Master Fish Catalog</h1>
+          <p class="text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md"><span id="enabled-count">4</span> of 6 enabled for today · 38 total</p>
+        </div>
+        <a href="../new-catch/NewCatch.html" class="min-h-[40px] px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg inline-flex items-center gap-gutter-xs shrink-0 transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add</span>
+        </a>
+      </section>
+
+      <!-- Quick Bulk Actions -->
+      <div class="grid grid-cols-2 gap-gutter-sm animate-enter">
+        <button id="select-all-btn" type="button" class="min-h-[40px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span>
+          <span data-design-text-token="label-lg">Enable All</span>
+        </button>
+        <button id="clear-all-btn" type="button" class="min-h-[40px] px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs transition-colors duration-state-change hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove_done</span>
+          <span data-design-text-token="label-lg">Clear All</span>
+        </button>
+      </div>
+
+      <!-- Catalog Search -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="relative flex items-center animate-enter">
+        <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">Filter catalog</span>
+        <span class="material-symbols-outlined text-light-on-surface-variant text-[20px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+        <input id="catalog-search" type="search" placeholder="Filter 38 varieties by name or #code..." class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+      </label>
+
+      <!-- Master Catalog Rows -->
+      <section class="flex flex-col gap-gutter-sm" aria-label="Catalog entries">
+
+        <article data-cat-item="kannan ayala #01 കണ്ണൻ അയല" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm animate-enter">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="/assets/aistudio/01_kannan_ayala_71e465c3.png" alt="Kannan Ayala" class="w-14 h-14 rounded-sm object-cover shrink-0 bg-light-surface-container">
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#01 · Sea Fish</span>
+              <h2 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">കണ്ണൻ അയല · Kannan Ayala</h2>
+              <p class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">₹260/kg · Cleaned</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Kannan Ayala" class="cat-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </article>
+
+        <article data-cat-item="karimeen pearl spot #11 കരിമീൻ" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm animate-enter">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="/assets/catalog/karimeen.jpg" alt="Karimeen" class="w-14 h-14 rounded-sm object-cover shrink-0 bg-light-surface-container">
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#11 · Backwater</span>
+              <h2 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">കരിമീൻ · Karimeen</h2>
+              <p class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">₹540/kg · Whole</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Karimeen" class="cat-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </article>
+
+        <article data-cat-item="neymeen king fish #12 നെയ്മീൻ" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm animate-enter">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="/assets/catalog/neymeen.jpg" alt="Neymeen" class="w-14 h-14 rounded-sm object-cover shrink-0 bg-light-surface-container">
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#12 · Sea Fish</span>
+              <h2 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">നെയ്മീൻ · Neymeen</h2>
+              <p class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">₹680/kg · Steaks</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Neymeen" class="cat-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </article>
+
+        <article data-cat-item="vella avoli pomfret #13 വെള്ള ആവോലി" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm animate-enter">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="/assets/catalog/vella_avoli.jpg" alt="Vella Avoli" class="w-14 h-14 rounded-sm object-cover shrink-0 bg-light-surface-container">
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#13 · Sea Fish</span>
+              <h2 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">വെള്ള ആവോലി · Vella Avoli</h2>
+              <p class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">₹780/kg · Fry Cut</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Toggle Vella Avoli" class="cat-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-light-surface-container-highest border border-light-outline-variant transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-1 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </article>
+
+        <article data-cat-item="karikkadi chemmeen prawns #22 കരിക്കാടി ചെമ്മീൻ" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm animate-enter">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="/assets/catalog/karikkadi_chemmeen.jpg" alt="Karikkadi Chemmeen" class="w-14 h-14 rounded-sm object-cover shrink-0 bg-light-surface-container">
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#22 · Shellfish</span>
+              <h2 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">കരിക്കാടി ചെമ്മീൻ · Prawns</h2>
+              <p class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">₹420/kg · Deveined</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Karikkadi Chemmeen" class="cat-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </article>
+
+        <article data-cat-item="njandu crab #24 ഞണ്ട്" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm animate-enter">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="/assets/catalog/njandu.jpg" alt="Njandu Crab" class="w-14 h-14 rounded-sm object-cover shrink-0 bg-light-surface-container">
+            <div class="min-w-0">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#24 · Shellfish</span>
+              <h2 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">ഞണ്ട് · Njandu Crab</h2>
+              <p class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">₹480/kg · Cleaned</p>
+            </div>
+          </div>
+          <button type="button" role="switch" aria-checked="false" aria-label="Toggle Njandu Crab" class="cat-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-light-surface-container-highest border border-light-outline-variant transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-1 rounded-full bg-light-surface-container-lowest shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </article>
+
+      </section>
+
+      <!-- Empty Search State -->
+      <div id="cat-empty-state" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-light-on-surface-variant text-[32px]" aria-hidden="true">search_off</span>
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">No varieties match your filter</h2>
+        <button id="cat-reset-btn" type="button" class="min-h-[40px] px-gutter-lg rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Clear Search</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto h-16 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4 items-center px-gutter-xs" aria-label="Primary navigation">
+      <a href="../today-catch/TodayCatch.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+      </a>
+      <a href="../fish-catalog/FishCatalog.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-primary">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">set_meal</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Catalog</span>
+      </a>
+      <a href="../new-catch/NewCatch.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">New Catch</span>
+      </a>
+      <a href="../more-settings/MoreSettings.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const search = document.getElementById('catalog-search');
+      const items = Array.from(document.querySelectorAll('[data-cat-item]'));
+      const switches = Array.from(document.querySelectorAll('.cat-switch'));
+      const enabledCountEl = document.getElementById('enabled-count');
+      const emptyState = document.getElementById('cat-empty-state');
+
+      function updateEnabledCount() {
+        const enabled = switches.filter((s) => s.getAttribute('aria-checked') === 'true').length;
+        enabledCountEl.textContent = String(enabled);
+      }
+
+      function setSwitch(sw, state) {
+        sw.setAttribute('aria-checked', String(state));
+        const thumb = sw.querySelector('span');
+        sw.classList.toggle('bg-light-primary', state);
+        sw.classList.toggle('bg-light-surface-container-highest', !state);
+        sw.classList.toggle('border', !state);
+        sw.classList.toggle('border-light-outline-variant', !state);
+        thumb.classList.toggle('translate-x-6', state);
+        thumb.classList.toggle('translate-x-1', !state);
+        thumb.classList.toggle('bg-light-on-primary', state);
+        thumb.classList.toggle('bg-light-surface-container-lowest', !state);
+      }
+
+      switches.forEach((sw) => {
+        sw.addEventListener('click', () => {
+          setSwitch(sw, sw.getAttribute('aria-checked') !== 'true');
+          updateEnabledCount();
+        });
+      });
+
+      document.getElementById('select-all-btn').addEventListener('click', () => {
+        switches.forEach((sw) => setSwitch(sw, true));
+        updateEnabledCount();
+      });
+      document.getElementById('clear-all-btn').addEventListener('click', () => {
+        switches.forEach((sw) => setSwitch(sw, false));
+        updateEnabledCount();
+      });
+
+      function filterCatalog() {
+        const q = (search.value || '').trim().toLowerCase();
+        let visible = 0;
+        items.forEach((el) => {
+          const show = !q || el.dataset.catItem.includes(q);
+          el.hidden = !show;
+          if (show) visible += 1;
+        });
+        emptyState.hidden = visible > 0;
+      }
+
+      search.addEventListener('input', filterCatalog);
+      document.getElementById('cat-reset-btn').addEventListener('click', () => {
+        search.value = '';
+        filterCatalog();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -50,7 +50,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         <button
           type="button"
           onClick={handleTap}
-          className="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-full bg-[#082d59] dark:bg-[#facc15] text-white dark:text-[#082d59] font-bold text-xs flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-[0.98] transition whitespace-nowrap shrink-0"
+          className="min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-full bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] font-semibold text-xs flex items-center gap-1.5 hover:opacity-95 active:scale-[0.98] transition duration-120 whitespace-nowrap shrink-0"
           aria-label={t(lang, 'install')}
         >
           <Download className="w-3.5 h-3.5 shrink-0" />
@@ -61,7 +61,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         <button
           type="button"
           onClick={handleTap}
-          className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-[#082d59] dark:bg-[#0879d9] text-white font-semibold text-base flex items-center justify-center gap-2.5 shadow-sm hover:bg-[#0b3c75] dark:hover:bg-[#0667ba] active:scale-[0.99] transition leading-snug text-center"
+          className="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-[#004341] dark:bg-[#0A5C5A] text-white font-semibold text-base flex items-center justify-center gap-2.5 shadow-sm hover:bg-[#0A5C5A] dark:hover:bg-[#004341] active:scale-[0.99] transition leading-snug text-center"
         >
           <Download className="w-5 h-5 shrink-0" />
           <span className="break-words">{t(lang, 'install')}</span>
@@ -75,10 +75,10 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           aria-modal="true"
           aria-labelledby="pwa-install-guide-title"
         >
-          <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0a0a0a] border border-transparent dark:border-neutral-800 p-6 shadow-2xl pb-safe">
+          <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-[20px] bg-white dark:bg-[#191C1C] border border-transparent dark:border-[#3F4948] p-6 shadow-2xl pb-safe">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-11 h-11 rounded-2xl bg-[#082d59] dark:bg-[#0879d9] text-white flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-[#004341] dark:bg-[#0A5C5A] text-white flex items-center justify-center shrink-0">
                   <Smartphone className="w-6 h-6" />
                 </div>
                 <h2 id="pwa-install-guide-title" className="text-lg font-bold text-slate-900 dark:text-white leading-snug break-words">
@@ -88,14 +88,14 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
               <button
                 type="button"
                 onClick={() => setShowGuideModal(false)}
-                className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-slate-500 dark:text-neutral-400 hover:bg-slate-100 dark:hover:bg-neutral-900 shrink-0"
+                className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-slate-500 dark:text-[#BEC9C7] hover:bg-slate-100 dark:hover:bg-neutral-900 shrink-0"
                 aria-label={t(lang, 'close')}
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-slate-700 dark:text-neutral-300 break-words">
+            <p className="mt-4 text-sm leading-relaxed text-slate-700 dark:text-[#BEC9C7] break-words">
               {t(lang, 'install_help')}
             </p>
 
@@ -108,7 +108,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             <div className="mt-4 space-y-3">
               {isIOS ? (
                 <div className="rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 p-4 text-sm text-slate-800 dark:text-neutral-200 space-y-2">
-                  <div className="font-semibold text-[#082d59] dark:text-sky-300 flex items-center gap-2">
+                  <div className="font-semibold text-[#004341] dark:text-[#8ED3CF] flex items-center gap-2">
                     <Share className="w-4 h-4 shrink-0" />
                     <span>iPhone / iPad (Safari)</span>
                   </div>
@@ -116,7 +116,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 </div>
               ) : (
                 <div className="rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 p-4 text-sm text-slate-800 dark:text-neutral-200 space-y-2">
-                  <div className="font-semibold text-[#082d59] dark:text-sky-300">Android (Chrome)</div>
+                  <div className="font-semibold text-[#004341] dark:text-[#8ED3CF]">Android (Chrome)</div>
                   <p className="leading-relaxed break-words">{t(lang, 'install_android')}</p>
                 </div>
               )}
@@ -125,7 +125,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             <button
               type="button"
               onClick={() => setShowGuideModal(false)}
-              className="mt-5 w-full min-h-[48px] rounded-2xl bg-[#082d59] dark:bg-[#0879d9] text-white font-semibold text-base hover:bg-[#0b3c75] dark:hover:bg-[#0667ba] leading-snug text-center"
+              className="mt-5 w-full min-h-[48px] rounded-2xl bg-[#004341] dark:bg-[#0A5C5A] text-white font-semibold text-base hover:bg-[#0A5C5A] dark:hover:bg-[#004341] leading-snug text-center"
             >
               {t(lang, 'close')}
             </button>

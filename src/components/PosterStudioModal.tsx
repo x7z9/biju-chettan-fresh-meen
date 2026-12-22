@@ -322,24 +322,24 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
       aria-modal="true"
       aria-labelledby="poster-studio-title"
     >
-      <div className="w-full sm:max-w-xl max-h-[94dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0a0a0a] border border-transparent dark:border-neutral-800 shadow-2xl overflow-hidden">
+      <div className="w-full sm:max-w-xl max-h-[94dvh] flex flex-col rounded-t-3xl sm:rounded-[20px] bg-white dark:bg-[#191C1C] border border-transparent dark:border-[#3F4948] shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="px-4 py-3 border-b border-slate-200 dark:border-neutral-800 flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 py-3 border-b border-[#BEC9C7] dark:border-[#3F4948] flex items-center justify-between gap-3 shrink-0">
           <div className="min-w-0 flex-1">
             <h2
               id="poster-studio-title"
-              className="text-sm sm:text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words"
+              className="text-sm sm:text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words"
             >
               {fish.nameMl} · {t(lang, 'poster_creator_title')}
             </h2>
-            <p className="text-xs text-slate-600 dark:text-neutral-400 truncate mt-0.5">
+            <p className="text-xs text-slate-600 dark:text-[#BEC9C7] truncate mt-0.5">
               {fish.pronunciationLatin}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[44px] min-h-[44px] rounded-xl text-slate-600 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-neutral-900 flex items-center justify-center shrink-0"
+            className="min-w-[44px] min-h-[44px] rounded-xl text-slate-600 dark:text-[#BEC9C7] hover:bg-slate-100 dark:hover:bg-neutral-900 flex items-center justify-center shrink-0"
             aria-label={t(lang, 'close')}
           >
             <X className="w-5 h-5" />
@@ -363,7 +363,7 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
 
           {/* Take / Choose Real Catch Photo */}
           <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
-            <label className="min-h-[44px] px-3 py-2 rounded-2xl bg-[#0879d9] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer hover:bg-[#0667ba] text-center leading-snug">
+            <label className="min-h-[44px] px-3 py-2 rounded-2xl bg-[#0A5C5A] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer hover:bg-[#004341] text-center leading-snug">
               <Camera className="w-4 h-4 shrink-0" />
               <span>{t(lang, 'take_photo')}</span>
               <input
@@ -374,8 +374,8 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                 className="sr-only"
               />
             </label>
-            <label className="min-h-[44px] px-3 py-2 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-[#082d59] dark:text-sky-200 border border-sky-200 dark:border-sky-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer hover:bg-sky-100 dark:hover:bg-sky-900/60 text-center leading-snug">
-              <ImagePlus className="w-4 h-4 shrink-0 text-[#0879d9] dark:text-sky-400" />
+            <label className="min-h-[44px] px-3 py-2 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-[#004341] dark:text-[#8ED3CF] border border-sky-200 dark:border-sky-800 font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer hover:bg-sky-100 dark:hover:bg-sky-900/60 text-center leading-snug">
+              <ImagePlus className="w-4 h-4 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
               <span>{t(lang, 'choose_photo')}</span>
               <input
                 type="file"
@@ -394,10 +394,10 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                   key={p.id}
                   type="button"
                   onClick={() => setActualPhotoSrc(p.dataUrl)}
-                  className={`w-14 h-18 rounded-xl overflow-hidden border-2 shrink-0 bg-slate-100 dark:bg-black ${
+                  className={`w-14 h-18 rounded-xl overflow-hidden border-2 shrink-0 bg-slate-100 dark:bg-[#111414] ${
                     actualPhotoSrc === p.dataUrl
-                      ? 'border-[#0879d9]'
-                      : 'border-slate-200 dark:border-neutral-800'
+                      ? 'border-[#0A5C5A]'
+                      : 'border-[#BEC9C7] dark:border-[#3F4948]'
                   }`}
                 >
                   <img
@@ -412,11 +412,11 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
 
           {/* Preview Area (3:4 portrait) */}
           {!actualPhotoSrc ? (
-            <div className="rounded-3xl bg-sky-50 dark:bg-sky-950/30 border-2 border-dashed border-sky-300 dark:border-sky-800 p-6 text-center space-y-2">
-              <p className="text-sm sm:text-base font-bold text-[#082d59] dark:text-sky-200 leading-relaxed">
+            <div className="rounded-[20px] bg-sky-50 dark:bg-sky-950/30 border-2 border-dashed border-sky-300 dark:border-sky-800 p-6 text-center space-y-2">
+              <p className="text-sm sm:text-base font-bold text-[#004341] dark:text-[#8ED3CF] leading-relaxed">
                 {t(lang, 'poster_upload_prompt')}
               </p>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-[#BEC9C7] leading-relaxed">
                 {t(lang, 'reference_warning')}
               </p>
             </div>
@@ -424,14 +424,14 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
             <div className="space-y-2.5 sm:space-y-3">
               {/* Before / After toggle */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-neutral-900 rounded-xl border border-transparent dark:border-neutral-800">
+                <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#1D2020] rounded-xl border border-transparent dark:border-[#3F4948]">
                   <button
                     type="button"
                     onClick={() => setViewMode('poster')}
                     className={`min-h-[38px] px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${
                       viewMode === 'poster'
-                        ? 'bg-white dark:bg-neutral-800 text-[#082d59] dark:text-white shadow-xs'
-                        : 'text-slate-600 dark:text-neutral-300'
+                        ? 'bg-white dark:bg-neutral-800 text-[#004341] dark:text-white shadow-xs'
+                        : 'text-slate-600 dark:text-[#BEC9C7]'
                     }`}
                   >
                     {t(lang, 'poster_enhanced')}
@@ -441,8 +441,8 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                     onClick={() => setViewMode('original')}
                     className={`min-h-[38px] px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap ${
                       viewMode === 'original'
-                        ? 'bg-white dark:bg-neutral-800 text-[#082d59] dark:text-white shadow-xs'
-                        : 'text-slate-600 dark:text-neutral-300'
+                        ? 'bg-white dark:bg-neutral-800 text-[#004341] dark:text-white shadow-xs'
+                        : 'text-slate-600 dark:text-[#BEC9C7]'
                     }`}
                   >
                     {t(lang, 'poster_original')}
@@ -452,7 +452,7 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowControls((v) => !v)}
-                  className="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-neutral-900 border border-transparent dark:border-neutral-800 text-slate-700 dark:text-neutral-200 text-xs font-semibold flex items-center gap-1.5"
+                  className="min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#1D2020] border border-transparent dark:border-[#3F4948] text-slate-700 dark:text-neutral-200 text-xs font-semibold flex items-center gap-1.5"
                 >
                   <SlidersHorizontal className="w-4 h-4 shrink-0" />
                   <span>{t(lang, 'app_settings')}</span>
@@ -460,7 +460,7 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
               </div>
 
               {/* 3:4 Container */}
-              <div className="w-full max-w-[230px] sm:max-w-[300px] mx-auto aspect-[3/4] rounded-2xl bg-slate-100 dark:bg-black overflow-hidden shadow-md border border-slate-200 dark:border-neutral-800 flex items-center justify-center relative">
+              <div className="w-full max-w-[230px] sm:max-w-[300px] mx-auto aspect-[3/4] rounded-2xl bg-slate-100 dark:bg-[#111414] overflow-hidden shadow-md border border-[#BEC9C7] dark:border-[#3F4948] flex items-center justify-center relative">
                 {viewMode === 'original' ? (
                   <img
                     src={actualPhotoSrc}
@@ -477,7 +477,7 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                   <div className="text-sm text-slate-500">...</div>
                 )}
                 {isRendering && (
-                  <div className="absolute inset-0 bg-white/40 dark:bg-black/60 flex items-center justify-center text-xs font-semibold text-[#082d59] dark:text-sky-300">
+                  <div className="absolute inset-0 bg-white/40 dark:bg-[#111414]/60 flex items-center justify-center text-xs font-semibold text-[#004341] dark:text-[#8ED3CF]">
                     ...
                   </div>
                 )}
@@ -490,8 +490,8 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                   onClick={() => setBackground('blue-tray')}
                   className={`min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border-2 leading-snug text-center ${
                     background === 'blue-tray'
-                      ? 'border-[#0879d9] bg-sky-50 dark:bg-sky-950/60 text-[#082d59] dark:text-sky-200'
-                      : 'border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-300'
+                      ? 'border-[#0A5C5A] bg-sky-50 dark:bg-sky-950/60 text-[#004341] dark:text-[#8ED3CF]'
+                      : 'border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-[#1D2020] text-slate-700 dark:text-[#BEC9C7]'
                   }`}
                 >
                   {t(lang, 'blue_tray')}
@@ -502,7 +502,7 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                   className={`min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border-2 leading-snug text-center ${
                     background === 'banana-leaf'
                       ? 'border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200'
-                      : 'border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-300'
+                      : 'border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-[#1D2020] text-slate-700 dark:text-[#BEC9C7]'
                   }`}
                 >
                   {t(lang, 'banana_leaf')}
@@ -510,7 +510,7 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
               </div>
 
               {showControls && (
-                <div className="rounded-2xl bg-slate-50 dark:bg-neutral-950 border border-slate-200 dark:border-neutral-800 p-3.5 space-y-3 text-xs sm:text-sm">
+                <div className="rounded-2xl bg-slate-50 dark:bg-neutral-950 border border-[#BEC9C7] dark:border-[#3F4948] p-3.5 space-y-3 text-xs sm:text-sm">
                   <div className="space-y-1.5">
                     <span className="block font-semibold text-slate-700 dark:text-neutral-200">
                       {t(lang, 'poster_template_label')}
@@ -523,8 +523,8 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                           onClick={() => setTemplateStyle(tpl)}
                           className={`min-h-[42px] px-2.5 py-1.5 rounded-lg text-xs font-semibold border leading-snug text-center break-words ${
                             templateStyle === tpl
-                              ? 'bg-[#082d59] dark:bg-[#0879d9] text-white border-[#082d59] dark:border-[#0879d9]'
-                              : 'bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-300 border-slate-200 dark:border-neutral-800'
+                              ? 'bg-[#004341] dark:bg-[#0A5C5A] text-white border-[#004341] dark:border-[#0A5C5A]'
+                              : 'bg-white dark:bg-[#1D2020] text-slate-700 dark:text-[#BEC9C7] border-[#BEC9C7] dark:border-[#3F4948]'
                           }`}
                         >
                           {t(lang, `poster_template_${tpl}` as const)}
@@ -545,7 +545,7 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                       type="text"
                       value={headingOverrideMl}
                       onChange={(e) => setHeadingOverrideMl(e.target.value)}
-                      className="w-full min-h-[40px] px-3 py-1.5 rounded-lg border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-slate-900 dark:text-white text-xs sm:text-sm"
+                      className="w-full min-h-[40px] px-3 py-1.5 rounded-lg border border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-[#1D2020] text-slate-900 dark:text-white text-xs sm:text-sm"
                     />
                   </div>
 
@@ -561,8 +561,8 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                           onClick={() => setPosterLanguage(mode)}
                           className={`flex-1 min-w-[92px] min-h-[42px] px-2.5 py-1.5 rounded-lg text-xs font-semibold border leading-snug text-center break-words ${
                             posterLanguage === mode
-                              ? 'bg-[#082d59] dark:bg-[#0879d9] text-white border-[#082d59] dark:border-[#0879d9]'
-                              : 'bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-300 border-slate-200 dark:border-neutral-800'
+                              ? 'bg-[#004341] dark:bg-[#0A5C5A] text-white border-[#004341] dark:border-[#0A5C5A]'
+                              : 'bg-white dark:bg-[#1D2020] text-slate-700 dark:text-[#BEC9C7] border-[#BEC9C7] dark:border-[#3F4948]'
                           }`}
                         >
                           {t(lang, `poster_lang_${mode}` as const)}
@@ -579,13 +579,13 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                       type="checkbox"
                       checked={showNote}
                       onChange={(e) => setShowNote(e.target.checked)}
-                      className="w-5 h-5 accent-[#0879d9]"
+                      className="w-5 h-5 accent-[#0A5C5A]"
                     />
                   </label>
 
-                  <div className="space-y-2 pt-1 border-t border-slate-200 dark:border-neutral-800">
+                  <div className="space-y-2 pt-1 border-t border-[#BEC9C7] dark:border-[#3F4948]">
                     <div>
-                      <div className="flex justify-between text-xs text-slate-600 dark:text-neutral-300 mb-1">
+                      <div className="flex justify-between text-xs text-slate-600 dark:text-[#BEC9C7] mb-1">
                         <span>{t(lang, 'poster_zoom')}</span>
                         <span className="tabular-nums">{zoom.toFixed(2)}x</span>
                       </div>
@@ -596,12 +596,12 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                         step="0.05"
                         value={zoom}
                         onChange={(e) => setZoom(Number(e.target.value))}
-                        className="w-full accent-[#0879d9]"
+                        className="w-full accent-[#0A5C5A]"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <div className="flex justify-between text-xs text-slate-600 dark:text-neutral-300 mb-1">
+                        <div className="flex justify-between text-xs text-slate-600 dark:text-[#BEC9C7] mb-1">
                           <span>{t(lang, 'poster_brightness')}</span>
                           <span className="tabular-nums">{brightness}%</span>
                         </div>
@@ -612,11 +612,11 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                           step="1"
                           value={brightness}
                           onChange={(e) => setBrightness(Number(e.target.value))}
-                          className="w-full accent-[#0879d9]"
+                          className="w-full accent-[#0A5C5A]"
                         />
                       </div>
                       <div>
-                        <div className="flex justify-between text-xs text-slate-600 dark:text-neutral-300 mb-1">
+                        <div className="flex justify-between text-xs text-slate-600 dark:text-[#BEC9C7] mb-1">
                           <span>{t(lang, 'poster_contrast')}</span>
                           <span className="tabular-nums">{contrast}%</span>
                         </div>
@@ -627,14 +627,14 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                           step="1"
                           value={contrast}
                           onChange={(e) => setContrast(Number(e.target.value))}
-                          className="w-full accent-[#0879d9]"
+                          className="w-full accent-[#0A5C5A]"
                         />
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={resetFraming}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0879d9] dark:text-sky-400 py-1"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A5C5A] dark:text-[#8ED3CF] py-1"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>{t(lang, 'poster_reset_framing')}</span>
@@ -643,7 +643,7 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
                 </div>
               )}
 
-              <p className="text-[11px] text-slate-500 dark:text-neutral-400 text-center leading-relaxed">
+              <p className="text-[11px] text-slate-500 dark:text-[#BEC9C7] text-center leading-relaxed">
                 {t(lang, 'poster_honesty_note')}
               </p>
             </div>
@@ -652,7 +652,7 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
 
         {/* Footer Actions */}
         {actualPhotoSrc && (
-          <div className="p-4 border-t border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black space-y-2 pb-safe shrink-0">
+          <div className="p-4 border-t border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] space-y-2 pb-safe shrink-0">
             <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5">
               <button
                 type="button"
@@ -665,7 +665,7 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
               <button
                 type="button"
                 onClick={handleDownload}
-                className="min-h-[48px] px-3 py-2.5 rounded-2xl bg-white dark:bg-neutral-900 border border-slate-300 dark:border-neutral-700 text-slate-800 dark:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-slate-100 dark:hover:bg-neutral-800 leading-snug text-center"
+                className="min-h-[48px] px-3 py-2.5 rounded-2xl bg-white dark:bg-[#1D2020] border border-slate-300 dark:border-[#3F4948] text-slate-800 dark:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-slate-100 dark:hover:bg-[#272B2A] leading-snug text-center"
               >
                 <Download className="w-4 h-4 shrink-0" />
                 <span>{t(lang, 'download_photo')}</span>
@@ -674,7 +674,7 @@ export const PosterStudioModal: React.FC<PosterStudioModalProps> = ({
             <button
               type="button"
               onClick={handleShare}
-              className="w-full min-h-[50px] px-4 py-3 rounded-2xl bg-[#082d59] dark:bg-[#0879d9] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 hover:bg-[#0b3c75] dark:hover:bg-[#0667ba] leading-snug text-center"
+              className="w-full min-h-[50px] px-4 py-3 rounded-2xl bg-[#004341] dark:bg-[#0A5C5A] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 hover:bg-[#0A5C5A] dark:hover:bg-[#004341] leading-snug text-center"
             >
               <Share2 className="w-5 h-5 shrink-0 text-[#facc15]" />
               <span>{t(lang, 'share_photo')}</span>

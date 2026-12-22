@@ -729,23 +729,23 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
       aria-modal="true"
       aria-labelledby="share-list-title"
     >
-      <div className="w-full sm:max-w-xl max-h-[94dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0a0a0a] border border-transparent dark:border-neutral-800 shadow-2xl overflow-hidden">
+      <div className="w-full sm:max-w-xl max-h-[94dvh] flex flex-col rounded-t-3xl sm:rounded-[20px] bg-white dark:bg-[#191C1C] border border-transparent dark:border-[#3F4948] shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="px-4 py-3.5 border-b border-slate-200 dark:border-neutral-800 flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 py-3.5 border-b border-[#BEC9C7] dark:border-[#3F4948] flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <img
               src={BUSINESS_LOGO_PATH}
               alt={settings.whatsappGroupNameMl}
-              className="w-10 h-10 rounded-full object-cover shrink-0 border border-slate-200 dark:border-neutral-700"
+              className="w-10 h-10 rounded-full object-cover shrink-0 border border-[#BEC9C7] dark:border-[#3F4948]"
             />
             <div className="min-w-0 flex-1">
               <h2
                 id="share-list-title"
-                className="text-base sm:text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words"
+                className="text-base sm:text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words"
               >
                 {t(lang, 'make_list')}
               </h2>
-              <p className="text-xs text-slate-600 dark:text-neutral-400 leading-snug break-words">
+              <p className="text-xs text-slate-600 dark:text-[#BEC9C7] leading-snug break-words">
                 {msgLang === 'en'
                   ? settings.whatsappGroupNameEn
                   : settings.whatsappGroupNameMl}
@@ -755,7 +755,7 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[44px] min-h-[44px] rounded-xl text-slate-600 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-neutral-900 flex items-center justify-center shrink-0"
+            className="min-w-[44px] min-h-[44px] rounded-xl text-slate-600 dark:text-[#BEC9C7] hover:bg-slate-100 dark:hover:bg-neutral-900 flex items-center justify-center shrink-0"
             aria-label={t(lang, 'close')}
           >
             <X className="w-5 h-5" />
@@ -772,20 +772,20 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
             <>
               {/* Count + Language Switch */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-neutral-400">
+                <span className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-[#BEC9C7]">
                   {t(lang, 'available_count')}:{' '}
-                  <strong className="tabular-nums text-[#082d59] dark:text-sky-300">
+                  <strong className="tabular-nums text-[#004341] dark:text-[#8ED3CF]">
                     {availableFish.length}
                   </strong>
                 </span>
-                <div className="flex gap-1 p-1 bg-slate-100 dark:bg-neutral-900 border border-transparent dark:border-neutral-800 rounded-xl shrink-0">
+                <div className="flex gap-1 p-1 bg-slate-100 dark:bg-[#1D2020] border border-transparent dark:border-[#3F4948] rounded-xl shrink-0">
                   <button
                     type="button"
                     onClick={() => setMsgLang('ml')}
                     className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold leading-snug ${
                       msgLang === 'ml'
-                        ? 'bg-white dark:bg-neutral-800 text-[#082d59] dark:text-white shadow-xs'
-                        : 'text-slate-600 dark:text-neutral-400'
+                        ? 'bg-white dark:bg-neutral-800 text-[#004341] dark:text-white shadow-xs'
+                        : 'text-slate-600 dark:text-[#BEC9C7]'
                     }`}
                   >
                     മലയാളം
@@ -795,8 +795,8 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                     onClick={() => setMsgLang('en')}
                     className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold leading-snug ${
                       msgLang === 'en'
-                        ? 'bg-white dark:bg-neutral-800 text-[#082d59] dark:text-white shadow-xs'
-                        : 'text-slate-600 dark:text-neutral-400'
+                        ? 'bg-white dark:bg-neutral-800 text-[#004341] dark:text-white shadow-xs'
+                        : 'text-slate-600 dark:text-[#BEC9C7]'
                     }`}
                   >
                     English
@@ -806,7 +806,7 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
 
               {/* Share Mode Segmented Tabs */}
               <div
-                className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-neutral-900 border border-slate-200/70 dark:border-neutral-800 rounded-2xl"
+                className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] rounded-2xl"
                 role="tablist"
               >
                 <button
@@ -816,8 +816,8 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                   onClick={() => setShareMode('all_photos')}
                   className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 leading-snug text-center transition ${
                     shareMode === 'all_photos'
-                      ? 'bg-[#082d59] dark:bg-[#0879d9] text-white shadow-xs'
-                      : 'text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-[#004341] dark:bg-[#0A5C5A] text-white shadow-xs'
+                      : 'text-slate-700 dark:text-[#BEC9C7] hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <Images className="w-4 h-4 shrink-0" />
@@ -832,8 +832,8 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                   onClick={() => setShareMode('menu_card')}
                   className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 leading-snug text-center transition ${
                     shareMode === 'menu_card'
-                      ? 'bg-[#082d59] dark:bg-[#0879d9] text-white shadow-xs'
-                      : 'text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-[#004341] dark:bg-[#0A5C5A] text-white shadow-xs'
+                      : 'text-slate-700 dark:text-[#BEC9C7] hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <ImageIcon className="w-4 h-4 shrink-0" />
@@ -846,8 +846,8 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                   onClick={() => setShareMode('text_only')}
                   className={`min-h-[44px] px-2 py-2 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col sm:flex-row items-center justify-center gap-1 leading-snug text-center transition ${
                     shareMode === 'text_only'
-                      ? 'bg-[#082d59] dark:bg-[#0879d9] text-white shadow-xs'
-                      : 'text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white'
+                      ? 'bg-[#004341] dark:bg-[#0A5C5A] text-white shadow-xs'
+                      : 'text-slate-700 dark:text-[#BEC9C7] hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
@@ -859,22 +859,22 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
               {shareMode === 'menu_card' && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-bold text-slate-700 dark:text-neutral-300 leading-snug">
+                    <p className="text-xs font-bold text-slate-700 dark:text-[#BEC9C7] leading-snug">
                       {t(lang, 'menu_card_preview')}
                     </p>
                     <button
                       type="button"
                       disabled={busy}
                       onClick={handleDownloadMenuCard}
-                      className="min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 text-slate-800 dark:text-neutral-200 text-xs font-semibold flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-neutral-800 disabled:opacity-50"
+                      className="min-h-[36px] px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] text-slate-800 dark:text-neutral-200 text-xs font-semibold flex items-center gap-1.5 hover:bg-slate-200 dark:hover:bg-[#272B2A] disabled:opacity-50"
                     >
                       <Download className="w-3.5 h-3.5 shrink-0" />
                       <span>{t(lang, 'download_menu_card')}</span>
                     </button>
                   </div>
-                  <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-neutral-800 bg-slate-100 dark:bg-black flex items-center justify-center min-h-[180px]">
+                  <div className="rounded-2xl overflow-hidden border border-[#BEC9C7] dark:border-[#3F4948] bg-slate-100 dark:bg-[#111414] flex items-center justify-center min-h-[180px]">
                     {menuRendering && !menuPreviewUrl ? (
-                      <p className="text-xs text-slate-500 dark:text-neutral-400 p-6">
+                      <p className="text-xs text-slate-500 dark:text-[#BEC9C7] p-6">
                         {t(lang, 'share_preparing')}
                       </p>
                     ) : menuPreviewUrl ? (
@@ -892,7 +892,7 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
               {shareMode === 'all_photos' && fishPhotoEntries.length > 0 && (
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <p className="text-xs font-bold text-slate-700 dark:text-neutral-300 leading-snug">
+                    <p className="text-xs font-bold text-slate-700 dark:text-[#BEC9C7] leading-snug">
                       {t(lang, 'selected_photos_to_send')} (
                       <span className="tabular-nums">{checkedPhotoEntries.length}</span>/
                       <span className="tabular-nums">{fishPhotoEntries.length}</span>)
@@ -911,7 +911,7 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                         className={`text-[11px] font-semibold px-2 py-0.5 rounded-lg tabular-nums ${
                           allTargetsPrepared
                             ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
-                            : 'bg-slate-100 dark:bg-neutral-900 text-slate-600 dark:text-neutral-400'
+                            : 'bg-slate-100 dark:bg-[#1D2020] text-slate-600 dark:text-[#BEC9C7]'
                         }`}
                       >
                         {allTargetsPrepared
@@ -927,9 +927,9 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                       data-testid="share-select-all"
                       disabled={checkedPhotoEntries.length === fishPhotoEntries.length}
                       onClick={handleSelectAllPhotos}
-                      className="min-h-[34px] px-3 py-1 rounded-full bg-[#eff4ff] hover:bg-[#dce9ff] dark:bg-neutral-900 dark:hover:bg-neutral-800 border border-[#082d59]/15 dark:border-neutral-700 text-[#082d59] dark:text-sky-300 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-45 disabled:pointer-events-none whitespace-nowrap"
+                      className="min-h-[34px] px-3 py-1 rounded-full bg-[#F2F4F3] hover:bg-[#DAE5E3] dark:bg-[#1D2020] dark:hover:bg-[#272B2A] border border-[#004341]/15 dark:border-[#3F4948] text-[#004341] dark:text-[#8ED3CF] text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-45 disabled:pointer-events-none whitespace-nowrap"
                     >
-                      <Check className="w-3.5 h-3.5 shrink-0 text-[#059669] dark:text-emerald-400" />
+                      <Check className="w-3.5 h-3.5 shrink-0 text-[#146C43] dark:text-emerald-400" />
                       <span>{t(lang, 'select_all')}</span>
                     </button>
                     <button
@@ -937,7 +937,7 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                       data-testid="share-deselect-all"
                       disabled={checkedPhotoEntries.length === 0}
                       onClick={handleDeselectAllPhotos}
-                      className="min-h-[34px] px-3 py-1 rounded-full bg-slate-100 hover:bg-rose-50 dark:bg-neutral-900 dark:hover:bg-rose-950/50 border border-slate-200 dark:border-neutral-800 text-[#43474f] hover:text-rose-700 dark:text-neutral-300 dark:hover:text-rose-300 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-45 disabled:pointer-events-none whitespace-nowrap"
+                      className="min-h-[34px] px-3 py-1 rounded-full bg-slate-100 hover:bg-rose-50 dark:bg-[#1D2020] dark:hover:bg-rose-950/50 border border-[#BEC9C7] dark:border-[#3F4948] text-[#3F4948] hover:text-rose-700 dark:text-[#BEC9C7] dark:hover:text-rose-300 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-45 disabled:pointer-events-none whitespace-nowrap"
                     >
                       <X className="w-3.5 h-3.5 shrink-0" />
                       <span>{t(lang, 'deselect_all')}</span>
@@ -963,10 +963,10 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                               onClick={() => setActiveBatchIdx(batch.index)}
                               className={`min-h-[36px] px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition tabular-nums ${
                                 isActive
-                                  ? 'bg-[#082d59] dark:bg-[#0879d9] text-white border-[#082d59] dark:border-[#0879d9] shadow-xs'
+                                  ? 'bg-[#004341] dark:bg-[#0A5C5A] text-white border-[#004341] dark:border-[#0A5C5A] shadow-xs'
                                   : isDone
                                     ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-200 border-emerald-300 dark:border-emerald-700'
-                                    : 'bg-white dark:bg-neutral-900 text-slate-700 dark:text-neutral-300 border-slate-300 dark:border-neutral-700'
+                                    : 'bg-white dark:bg-[#1D2020] text-slate-700 dark:text-[#BEC9C7] border-slate-300 dark:border-[#3F4948]'
                               }`}
                             >
                               {isDone && <Check className="w-3.5 h-3.5 shrink-0" />}
@@ -980,7 +980,7 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                         <button
                           type="button"
                           onClick={() => openWhatsAppTextLink(fullListMessage)}
-                          className="min-h-[36px] px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-neutral-900 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-neutral-800 flex items-center gap-1"
+                          className="min-h-[36px] px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-[#1D2020] border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-[#272B2A] flex items-center gap-1"
                         >
                           <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{t(lang, 'share_send_full_text_btn')}</span>
@@ -993,7 +993,7 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                           <div
                             key={fish.id}
                             title={fish.nameMl}
-                            className="relative w-9 h-12 rounded-md overflow-hidden border border-amber-300/80 dark:border-amber-700 shrink-0 bg-white dark:bg-neutral-900 flex items-center justify-center"
+                            className="relative w-9 h-12 rounded-md overflow-hidden border border-amber-300/80 dark:border-amber-700 shrink-0 bg-white dark:bg-[#1D2020] flex items-center justify-center"
                           >
                             <ResilientFishImage
                               src={src}
@@ -1016,7 +1016,7 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                       return (
                         <div
                           key={fish.id}
-                          className="flex flex-col min-[380px]:flex-row min-[380px]:items-center justify-between gap-2.5 rounded-2xl border border-slate-200 dark:border-neutral-800 p-2.5 bg-slate-50 dark:bg-black"
+                          className="flex flex-col min-[380px]:flex-row min-[380px]:items-center justify-between gap-2.5 rounded-2xl border border-[#BEC9C7] dark:border-[#3F4948] p-2.5 bg-slate-50 dark:bg-[#111414]"
                         >
                           <button
                             type="button"
@@ -1027,13 +1027,13 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                             <span
                               className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border transition ${
                                 isChecked
-                                  ? 'bg-[#0879d9] border-[#0879d9] text-white'
-                                  : 'bg-white dark:bg-neutral-900 border-slate-300 dark:border-neutral-700'
+                                  ? 'bg-[#0A5C5A] border-[#0A5C5A] text-white'
+                                  : 'bg-white dark:bg-[#1D2020] border-slate-300 dark:border-[#3F4948]'
                               }`}
                             >
                               {isChecked && <Check className="w-4 h-4 stroke-[2.5]" />}
                             </span>
-                            <div className="relative w-11 h-14 rounded-lg overflow-hidden bg-white dark:bg-[#0a0a0a] border border-slate-200 dark:border-neutral-800 shrink-0 flex items-center justify-center">
+                            <div className="relative w-11 h-14 rounded-lg overflow-hidden bg-white dark:bg-[#191C1C] border border-[#BEC9C7] dark:border-[#3F4948] shrink-0 flex items-center justify-center">
                               <ResilientFishImage
                                 src={src}
                                 fallbackSrc={fish.referenceImage}
@@ -1047,7 +1047,7 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                               <p className="text-sm font-bold text-slate-900 dark:text-white leading-snug break-words">
                                 {fish.nameMl}
                               </p>
-                              <p className="text-xs text-slate-500 dark:text-neutral-400 leading-snug break-words">
+                              <p className="text-xs text-slate-500 dark:text-[#BEC9C7] leading-snug break-words">
                                 {fish.pronunciationLatin}
                               </p>
                             </div>
@@ -1057,7 +1057,7 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                             type="button"
                             disabled={busy}
                             onClick={() => handleShareSinglePhoto(fish, src)}
-                            className="min-h-[42px] px-3 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 text-[#082d59] dark:text-sky-300 text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0 leading-snug text-center hover:bg-slate-100 dark:hover:bg-neutral-800 disabled:opacity-50"
+                            className="min-h-[42px] px-3 py-2 rounded-xl bg-white dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] text-[#004341] dark:text-[#8ED3CF] text-xs font-semibold flex items-center justify-center gap-1.5 shrink-0 leading-snug text-center hover:bg-slate-100 dark:hover:bg-[#272B2A] disabled:opacity-50"
                           >
                             <Share2 className="w-4 h-4 shrink-0" />
                             <span>{t(lang, 'share_photo')}</span>
@@ -1075,10 +1075,10 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
                 rows={5}
                 value={messageText}
                 onChange={(e) => handleMessageEdit(e.target.value)}
-                className="w-full p-3.5 rounded-2xl border border-slate-300 dark:border-neutral-800 bg-slate-50 dark:bg-black text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed focus:bg-white dark:focus:bg-[#0a0a0a]"
+                className="w-full p-3.5 rounded-2xl border border-slate-300 dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed focus:bg-white dark:focus:bg-[#0a0a0a]"
               />
 
-              <div className="rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 p-3 text-xs sm:text-sm text-[#082d59] dark:text-sky-200 leading-relaxed break-words">
+              <div className="rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 p-3 text-xs sm:text-sm text-[#004341] dark:text-[#8ED3CF] leading-relaxed break-words">
                 {t(lang, 'open_group_note')}
               </div>
 
@@ -1105,11 +1105,11 @@ export const ShareListModal: React.FC<ShareListModalProps> = ({
 
         {/* Sticky Footer Actions */}
         {availableFish.length > 0 && (
-          <div className="p-4 border-t border-slate-200 dark:border-neutral-800 bg-slate-50 dark:bg-black grid grid-cols-1 sm:grid-cols-2 gap-2.5 pb-safe shrink-0">
+          <div className="p-4 border-t border-[#BEC9C7] dark:border-[#3F4948] bg-slate-50 dark:bg-[#111414] grid grid-cols-1 sm:grid-cols-2 gap-2.5 pb-safe shrink-0">
             <button
               type="button"
               onClick={handleCopy}
-              className="min-h-[48px] px-4 py-3 rounded-2xl bg-white dark:bg-neutral-900 border border-slate-300 dark:border-neutral-800 text-slate-800 dark:text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-slate-100 dark:hover:bg-neutral-800 leading-snug text-center"
+              className="min-h-[48px] px-4 py-3 rounded-2xl bg-white dark:bg-[#1D2020] border border-slate-300 dark:border-[#3F4948] text-slate-800 dark:text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 hover:bg-slate-100 dark:hover:bg-[#272B2A] leading-snug text-center"
             >
               {copied ? (
                 <>

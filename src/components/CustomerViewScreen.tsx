@@ -112,26 +112,26 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
     const cleanDigits = fallbackPhoneDigits?.replace(/[^0-9]/g, '') || '919544433018';
     const displayNum = fallbackPhoneDisplay || '+91 95444 33018';
     return (
-      <div className="min-h-screen bg-[#f5f8fc] dark:bg-black text-[#0b1c30] dark:text-white flex items-center justify-center p-4">
-        <div className="w-full max-w-md rounded-3xl bg-white dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-neutral-800 p-6 shadow-[0_8px_24px_-6px_rgba(8,45,89,0.12)] space-y-4 text-center">
+      <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#111414] text-[#191C1C] dark:text-[#E1E3E2] flex items-center justify-center p-4">
+        <div className="w-full max-w-md rounded-[20px] bg-white dark:bg-[#191C1C] border border-[#BEC9C7] dark:border-[#3F4948] p-6 space-y-4 text-center">
           <img
             src={BUSINESS_LOGO_PATH}
             alt="Biju Chettante Fresh Fish"
-            className="w-16 h-16 rounded-full mx-auto object-cover ring-2 ring-[#082d59]/15"
+            className="w-16 h-16 rounded-full mx-auto object-cover border border-[#BEC9C7] dark:border-[#3F4948]"
           />
-          <h1 className="text-lg font-extrabold text-[#082d59] dark:text-sky-300 leading-snug">
+          <h1 className="font-display text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug">
             {t(lang, 'customer_missing_title')}
           </h1>
-          <p className="text-sm text-[#43474f] dark:text-neutral-300 leading-relaxed">
+          <p className="text-sm text-[#3F4948] dark:text-[#BEC9C7] leading-relaxed">
             {t(lang, 'customer_missing_body')}
           </p>
           <div className="flex flex-col gap-2.5 pt-2">
             <a
               href={`tel:+${cleanDigits}`}
-              className="min-h-[48px] px-4 py-3 rounded-full bg-[#082d59] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm"
+              className="min-h-[48px] px-4 py-3 rounded-[14px] bg-[#004341] text-white font-semibold text-sm flex items-center justify-center gap-2"
             >
               <Phone className="w-4 h-4 shrink-0" />
-              <span>
+              <span className="font-mono">
                 {t(lang, 'call_now')}: {displayNum}
               </span>
             </a>
@@ -145,7 +145,7 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
                   cleanDigits
                 )
               }
-              className="min-h-[48px] px-4 py-3 rounded-full bg-[#059669] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm"
+              className="min-h-[48px] px-4 py-3 rounded-[14px] bg-[#146C43] text-white font-semibold text-sm flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
               <span>{t(lang, 'whatsapp_now')}</span>
@@ -154,7 +154,7 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
               <button
                 type="button"
                 onClick={onExitToSeller}
-                className="min-h-[44px] px-4 py-2 rounded-full bg-[#eff4ff] dark:bg-neutral-900 text-[#082d59] dark:text-neutral-300 font-bold text-xs"
+                className="min-h-[44px] px-4 py-2 rounded-[14px] bg-[#F2F4F3] dark:bg-[#272B2A] border border-[#BEC9C7] dark:border-[#3F4948] text-[#004341] dark:text-[#8ED3CF] font-semibold text-xs"
               >
                 {t(lang, 'back_to_seller_mode')}
               </button>
@@ -168,21 +168,21 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
   const age = formatSnapshotAge(snapshot.createdAt, lang);
 
   return (
-    <div className="min-h-screen bg-[#f5f8fc] dark:bg-black text-[#0b1c30] dark:text-white pb-28">
-      {/* Frosted Coastal Read-Only Customer Header */}
-      <header className="sticky top-0 z-30 bg-white/95 dark:bg-black/95 backdrop-blur-xl text-[#0b1c30] dark:text-white shadow-[0_4px_20px_-4px_rgba(8,45,89,0.08)] border-b border-slate-200/70 dark:border-neutral-800 pt-safe">
+    <div className="min-h-screen bg-[#F8FAF9] dark:bg-[#111414] text-[#191C1C] dark:text-[#E1E3E2] pb-28">
+      {/* Coastal Crisp Read-Only Customer Header */}
+      <header className="sticky top-0 z-30 bg-white dark:bg-[#191C1C] text-[#191C1C] dark:text-[#E1E3E2] border-b border-[#BEC9C7] dark:border-[#3F4948] pt-safe">
         <div className="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <img
               src={BUSINESS_LOGO_PATH}
               alt={snapshot.businessMl}
-              className="w-10 h-10 rounded-full object-cover shrink-0 ring-2 ring-[#082d59]/15 dark:ring-sky-400/30 bg-white"
+              className="w-10 h-10 rounded-full object-cover shrink-0 border border-[#BEC9C7] dark:border-[#3F4948] bg-white"
             />
             <div className="min-w-0">
-              <h1 className="text-sm sm:text-lg font-extrabold text-[#082d59] dark:text-sky-300 leading-tight truncate">
+              <h1 className="font-display text-sm sm:text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-tight truncate">
                 {lang === 'en' ? snapshot.businessEn : snapshot.businessMl}
               </h1>
-              <p className="text-[11px] sm:text-xs font-semibold text-[#0d9488] dark:text-teal-300 truncate">
+              <p className="text-[11px] sm:text-xs font-semibold text-[#0A5C5A] dark:text-[#BEC9C7] truncate">
                 {lang === 'en' ? snapshot.locEn : snapshot.locMl} ·{' '}
                 {formatDisplayDate(snapshot.dateKey, lang)}
               </p>
@@ -195,9 +195,9 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
               onClick={() => setShowGlossary(true)}
               aria-label={t(lang, 'glossary_btn')}
               title={t(lang, 'glossary_btn')}
-              className="min-h-[38px] min-w-[38px] px-2.5 rounded-full bg-[#eff4ff] dark:bg-neutral-900 hover:bg-[#dce9ff] dark:hover:bg-neutral-800 text-[#082d59] dark:text-sky-300 text-xs font-bold flex items-center gap-1"
+              className="min-h-[40px] min-w-[40px] px-2.5 rounded-full bg-[#F2F4F3] dark:bg-[#272B2A] border border-[#BEC9C7] dark:border-[#3F4948] hover:bg-[#DAE5E3] dark:hover:bg-[#323535] text-[#004341] dark:text-[#8ED3CF] text-xs font-semibold flex items-center gap-1 transition duration-120"
             >
-              <BookOpen className="w-4 h-4 shrink-0 text-[#0d9488]" />
+              <BookOpen className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">{t(lang, 'glossary_btn')}</span>
             </button>
             <button
@@ -205,14 +205,14 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
               onClick={() => window.print()}
               aria-label={t(lang, 'print_menu')}
               title={t(lang, 'print_menu')}
-              className="hidden sm:flex min-h-[38px] min-w-[38px] px-2.5 rounded-full bg-[#eff4ff] dark:bg-neutral-900 hover:bg-[#dce9ff] dark:hover:bg-neutral-800 text-[#082d59] dark:text-sky-300 text-xs font-bold items-center gap-1"
+              className="hidden sm:flex min-h-[40px] min-w-[40px] px-2.5 rounded-full bg-[#F2F4F3] dark:bg-[#272B2A] border border-[#BEC9C7] dark:border-[#3F4948] hover:bg-[#DAE5E3] dark:hover:bg-[#323535] text-[#004341] dark:text-[#8ED3CF] text-xs font-semibold items-center gap-1 transition duration-120"
             >
               <Printer className="w-4 h-4 shrink-0" />
             </button>
             <button
               type="button"
               onClick={() => setLang(lang === 'ml' ? 'en' : 'ml')}
-              className="min-h-[38px] px-3 py-1.5 rounded-full bg-[#082d59] dark:bg-[#0879d9] text-white text-xs font-bold shadow-xs"
+              className="min-h-[40px] px-3 py-1.5 rounded-full bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] text-xs font-semibold"
             >
               {lang === 'ml' ? 'EN' : 'മലയാളം'}
             </button>
@@ -223,17 +223,17 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
       <main className="max-w-5xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 space-y-3.5">
         {/* Static Snapshot Freshness Notice */}
         <div
-          className={`rounded-2xl p-3 text-xs sm:text-sm border flex items-start gap-2.5 leading-relaxed shadow-[0_2px_12px_-3px_rgba(8,45,89,0.06)] ${
+          className={`rounded-[20px] p-3.5 text-xs sm:text-sm border flex items-start gap-2.5 leading-relaxed ${
             age.isStale
-              ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200'
-              : 'bg-white dark:bg-[#0a0a0a] border-slate-200/75 dark:border-neutral-800 text-[#082d59] dark:text-sky-200'
+              ? 'bg-[#FFE8CC] dark:bg-[#5C2D00]/45 border-[#9A4D00]/35 dark:border-[#FDBA74]/40 text-[#5C2D00] dark:text-[#FFE8CC]'
+              : 'bg-[#004341] dark:bg-[#0A5C5A]/45 border-[#004341] dark:border-[#8ED3CF]/35 text-white dark:text-[#E1E3E2]'
           }`}
         >
           <span
-            className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
+            className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
               age.isStale
-                ? 'bg-amber-200/60 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200'
-                : 'bg-[#ccfbf1] dark:bg-teal-950 text-[#0d9488] dark:text-teal-300'
+                ? 'bg-[#9A4D00]/15 text-[#9A4D00] dark:bg-[#5C2D00] dark:text-[#FDBA74]'
+                : 'bg-white/15 text-[#D1F2E1]'
             }`}
           >
             {age.isStale ? (
@@ -243,10 +243,10 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
             )}
           </span>
           <div className="min-w-0 flex-1 space-y-0.5">
-            <p className="font-extrabold">
+            <p className="font-display font-bold">
               {age.label} · {snapshot.owner}
             </p>
-            <p className="text-[#43474f] dark:text-neutral-300">
+            <p className={age.isStale ? 'text-[#5C2D00]/90 dark:text-[#FFE8CC]/90' : 'text-white/85 dark:text-[#BEC9C7]'}>
               {age.isStale
                 ? t(lang, 'customer_stale_notice')
                 : t(lang, 'customer_static_notice')}
@@ -254,24 +254,24 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
           </div>
         </div>
 
-        {/* Elevated Pill Search + Status Filter Chips */}
+        {/* Search + Status Filter Chips */}
         <section className="space-y-2">
-          <div className="flex items-center w-full bg-white dark:bg-[#0a0a0a] rounded-full shadow-[0_2px_12px_-3px_rgba(8,45,89,0.08)] border border-slate-200/70 dark:border-neutral-800 pl-3.5 pr-1.5 gap-2">
-            <Search className="w-4 h-4 text-slate-400 dark:text-neutral-500 shrink-0 pointer-events-none" />
+          <div className="flex items-center w-full bg-white dark:bg-[#191C1C] rounded-full border border-[#BEC9C7] dark:border-[#3F4948] pl-3.5 pr-1.5 gap-2">
+            <Search className="w-4 h-4 text-[#6F7978] dark:text-[#899392] shrink-0 pointer-events-none" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t(lang, 'search')}
               aria-label={t(lang, 'search')}
-              className="flex-1 min-w-0 h-11 bg-transparent text-sm text-[#0b1c30] dark:text-white placeholder:text-slate-400 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+              className="flex-1 min-w-0 h-11 bg-transparent text-sm text-[#191C1C] dark:text-[#E1E3E2] placeholder:text-[#6F7978] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label={t(lang, 'clear_search')}
-                className="w-8 h-8 rounded-full text-slate-500 flex items-center justify-center hover:bg-[#eff4ff] dark:hover:bg-neutral-800 shrink-0"
+                className="w-9 h-9 rounded-full text-[#3F4948] flex items-center justify-center hover:bg-[#DAE5E3] dark:hover:bg-[#272B2A] shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -291,10 +291,10 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
                 key={key}
                 type="button"
                 onClick={() => setFilter(key)}
-                className={`min-h-[36px] shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition tabular-nums shadow-xs ${
+                className={`min-h-[38px] shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition duration-120 font-mono tabular-nums border ${
                   filter === key
-                    ? 'bg-[#082d59] dark:bg-[#0879d9] text-white'
-                    : 'bg-white dark:bg-[#0a0a0a] text-[#43474f] dark:text-neutral-300 border border-slate-200/75 dark:border-neutral-800'
+                    ? 'bg-[#004341] dark:bg-[#8ED3CF] text-white dark:text-[#003736] border-[#004341] dark:border-[#8ED3CF]'
+                    : 'bg-white dark:bg-[#191C1C] text-[#3F4948] dark:text-[#BEC9C7] border-[#BEC9C7] dark:border-[#3F4948]'
                 }`}
               >
                 {label} ({count})
@@ -303,26 +303,26 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
           </div>
         </section>
 
-        {/* Sea Teal Cleaning & Cutting Note */}
-        <section className="flex items-center justify-between gap-2 bg-[#ccfbf1]/75 dark:bg-teal-950/45 text-[#005049] dark:text-teal-200 rounded-2xl px-3.5 py-2.5 border border-[#0d9488]/20 dark:border-teal-800/60">
+        {/* Cleaning & Cutting Note */}
+        <section className="flex items-center justify-between gap-2 bg-[#DAE5E3]/70 dark:bg-[#0A5C5A]/25 text-[#004341] dark:text-[#8ED3CF] rounded-[16px] px-3.5 py-2.5 border border-[#BEC9C7] dark:border-[#3F4948]">
           <div className="flex items-center gap-2 min-w-0">
-            <Utensils className="w-4 h-4 shrink-0 text-[#0d9488] dark:text-teal-300" />
-            <span className="text-xs font-bold truncate">
+            <Utensils className="w-4 h-4 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
+            <span className="text-xs font-semibold truncate">
               {t(lang, 'cleaning_service_banner')}
             </span>
           </div>
-          <span className="text-[11px] font-extrabold text-[#059669] dark:text-emerald-300 shrink-0">
+          <span className="text-[11px] font-semibold text-[#146C43] dark:text-[#6EE7B7] shrink-0">
             {t(lang, 'natural_fresh_tag')}
           </span>
         </section>
 
         {/* Fish Grid (Exact Unshuffled Order) */}
         {displayedItems.length === 0 ? (
-          <div className="rounded-3xl bg-white dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-neutral-800 p-8 text-center text-sm text-[#43474f] dark:text-neutral-400">
+          <div className="rounded-[20px] bg-white dark:bg-[#191C1C] border border-[#BEC9C7] dark:border-[#3F4948] p-8 text-center text-sm text-[#3F4948] dark:text-[#BEC9C7]">
             {t(lang, 'no_search_results')}
           </div>
         ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-3.5">
             {displayedItems.map((item, idx) => {
               const imgUrl = item.img ? resolvePublicAsset(item.img) : null;
               const isLimited = item.status === 'limited';
@@ -334,16 +334,16 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
               return (
                 <article
                   key={item.id}
-                  className={`rounded-2xl sm:rounded-3xl p-2 sm:p-3.5 flex flex-col justify-between overflow-hidden min-w-0 ${
+                  className={`rounded-[20px] p-2 sm:p-3 flex flex-col justify-between overflow-hidden min-w-0 ${
                     isSold
-                      ? 'bg-slate-50 dark:bg-neutral-950 border border-slate-200 dark:border-neutral-800 opacity-75'
+                      ? 'bg-[#ECEEED] dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] opacity-80'
                       : isLimited
-                        ? 'bg-amber-50/80 dark:bg-amber-950/30 border-2 border-amber-400 dark:border-amber-600 shadow-xs'
-                        : 'bg-white dark:bg-[#0a0a0a] border border-slate-200/75 dark:border-neutral-800 shadow-[0_4px_14px_-4px_rgba(8,45,89,0.08)]'
+                        ? 'bg-[#FFE8CC]/35 dark:bg-[#5C2D00]/20 border border-[#9A4D00]/50 dark:border-[#FDBA74]/45'
+                        : 'bg-white dark:bg-[#191C1C] border border-[#BEC9C7] dark:border-[#3F4948]'
                   }`}
                 >
                   <div>
-                    <div className="relative w-full aspect-[3/4] min-h-[140px] rounded-xl sm:rounded-2xl bg-[#eff4ff] dark:bg-black overflow-hidden flex items-center justify-center">
+                    <div className="relative w-full aspect-[3/4] min-h-[140px] rounded-[12px] bg-[#F2F4F3] dark:bg-[#111414] overflow-hidden flex items-center justify-center">
                       <ResilientFishImage
                         src={imgUrl}
                         fallbackSrc={item.img}
@@ -353,17 +353,17 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
                         highPriority={idx < 4}
                       />
                       {item.refNum !== null && (
-                        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-[#0a1f3d]/85 backdrop-blur-xs text-white text-[10px] font-extrabold tabular-nums">
+                        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-[8px] bg-[#004341]/90 text-white text-[10px] font-mono font-semibold tabular-nums">
                           #{String(item.refNum).padStart(2, '0')}
                         </span>
                       )}
                       <span
-                        className={`absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold text-white ${
+                        className={`absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-[8px] text-[10px] font-semibold ${
                           isSold
-                            ? 'bg-rose-600'
+                            ? 'bg-[#FFDAD6] text-[#93000A] border border-[#BA1A1A]/30'
                             : isLimited
-                              ? 'bg-amber-600'
-                              : 'bg-[#059669]'
+                              ? 'bg-[#FFE8CC] text-[#5C2D00] border border-[#9A4D00]/30'
+                              : 'bg-[#D1F2E1] text-[#0A3D24] border border-[#146C43]/30'
                         }`}
                       >
                         {isSold
@@ -376,10 +376,10 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
 
                     <div className="mt-2 flex items-start justify-between gap-1">
                       <div className="min-w-0 flex-1">
-                        <h2 className="text-[15px] sm:text-lg font-extrabold text-[#082d59] dark:text-white leading-snug break-words">
+                        <h2 className="font-display text-[15px] sm:text-[17px] font-bold text-[#191C1C] dark:text-[#E1E3E2] leading-snug break-words">
                           {item.nameMl}
                         </h2>
-                        <p className="text-xs sm:text-sm text-[#43474f] dark:text-neutral-400 leading-snug break-words font-medium">
+                        <p className="text-xs sm:text-[13px] text-[#3F4948] dark:text-[#BEC9C7] leading-snug break-words font-medium">
                           {item.pron}
                           {item.nameEn ? ` · ${item.nameEn}` : ''}
                         </p>
@@ -387,7 +387,7 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
                       <button
                         type="button"
                         onClick={() => speakPronunciation(item.pron)}
-                        className="min-w-[34px] min-h-[34px] rounded-full flex items-center justify-center shrink-0 text-[#0d9488] dark:text-teal-300 hover:bg-[#eff4ff] dark:hover:bg-neutral-900"
+                        className="min-w-[40px] min-h-[40px] -mr-1 rounded-full flex items-center justify-center shrink-0 text-[#004341] dark:text-[#8ED3CF] hover:bg-[#DAE5E3]/70 dark:hover:bg-[#272B2A]"
                         aria-label={`${t(lang, 'listen_pronunciation')}: ${item.pron}`}
                       >
                         <Volume2 className="w-4 h-4" />
@@ -395,17 +395,17 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
                     </div>
 
                     {!isSold && item.priceOnCall ? (
-                      <p className="mt-1.5 text-xs sm:text-sm font-bold text-[#082d59] dark:text-sky-300">
+                      <p className="mt-1.5 text-xs sm:text-sm font-semibold text-[#004341] dark:text-[#8ED3CF]">
                         {t(lang, 'call_to_confirm_price')}
                       </p>
                     ) : !isSold && item.price ? (
-                      <p className="mt-1.5 text-sm sm:text-base font-extrabold text-[#ea580c] dark:text-orange-300 tabular-nums">
+                      <p className="mt-1.5 font-mono text-sm sm:text-base font-semibold text-[#AD3319] dark:text-[#FFB4A4] tabular-nums">
                         ₹{item.price} {unitSuffix(item.unit, lang)}
                       </p>
                     ) : null}
 
                     {details && (
-                      <p className="mt-1 text-xs text-[#43474f] dark:text-neutral-300 leading-snug break-words">
+                      <p className="mt-1 text-xs text-[#3F4948] dark:text-[#BEC9C7] leading-snug break-words">
                         {details}
                       </p>
                     )}
@@ -421,7 +421,7 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
                             isLimited ? 'avail' : item.price ? 'order' : 'price'
                           )
                         }
-                        className="flex-1 min-h-[40px] px-2.5 py-1.5 rounded-full bg-[#082d59] dark:bg-emerald-950/60 dark:border dark:border-emerald-700 text-white dark:text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-95 transition"
+                        className="flex-1 min-h-[44px] px-2.5 py-1.5 rounded-[14px] bg-[#004341] dark:bg-[#0A5C5A] text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-[#0A5C5A] transition duration-120"
                       >
                         <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                         <span>
@@ -441,18 +441,18 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
         )}
       </main>
 
-      {/* Frosted Sticky Contact Bar (compact < 64px height) */}
+      {/* Crisp Sticky Contact Bar */}
       {(snapshot.phoneDigits || snapshot.mapsUrl) && (
-        <div className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-black/95 backdrop-blur-xl shadow-[0_-4px_20px_-4px_rgba(8,45,89,0.08)] border-t border-slate-200/75 dark:border-neutral-800 px-3 py-2 pb-safe">
+        <div className="fixed bottom-0 left-0 right-0 z-30 bg-white dark:bg-[#191C1C] border-t border-[#BEC9C7] dark:border-[#3F4948] px-3 py-2 pb-safe">
           <div className="max-w-3xl mx-auto flex items-center gap-2">
             {snapshot.phoneDigits && snapshot.phone && (
               <>
                 <a
                   href={`tel:+${snapshot.phoneDigits}`}
-                  className="flex-1 min-h-[44px] px-3 py-2 rounded-full bg-[#082d59] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs"
+                  className="flex-1 min-h-[44px] px-3 py-2 rounded-[14px] bg-[#004341] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5"
                 >
                   <Phone className="w-4 h-4 shrink-0" />
-                  <span className="truncate">{snapshot.phone}</span>
+                  <span className="truncate font-mono">{snapshot.phone}</span>
                 </a>
                 <button
                   type="button"
@@ -464,7 +464,7 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
                       snapshot.phoneDigits
                     )
                   }
-                  className="flex-1 min-h-[44px] px-3 py-2 rounded-full bg-[#059669] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-xs"
+                  className="flex-1 min-h-[44px] px-3 py-2 rounded-[14px] bg-[#146C43] text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>{t(lang, 'whatsapp_now')}</span>
@@ -477,9 +477,9 @@ export const CustomerViewScreen: React.FC<CustomerViewScreenProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t(lang, 'directions_btn')}
-                className="min-h-[44px] px-3 py-2 rounded-full bg-[#eff4ff] dark:bg-sky-950 border border-sky-200 dark:border-sky-800 text-[#082d59] dark:text-sky-200 font-bold text-xs flex items-center justify-center gap-1 shrink-0"
+                className="min-h-[44px] px-3 py-2 rounded-[14px] bg-[#F2F4F3] dark:bg-[#272B2A] border border-[#BEC9C7] dark:border-[#3F4948] text-[#004341] dark:text-[#8ED3CF] font-semibold text-xs flex items-center justify-center gap-1 shrink-0"
               >
-                <MapPin className="w-4 h-4 shrink-0 text-[#ea580c]" />
+                <MapPin className="w-4 h-4 shrink-0 text-[#AD3319] dark:text-[#FFB4A4]" />
                 <span className="hidden sm:inline">{t(lang, 'directions_btn')}</span>
               </a>
             )}

@@ -1,45 +1,109 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-display: "Manrope", "Noto Sans Malayalam", "Manjari", "Kartika", "Nirmala UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Noto Sans Malayalam", "Manjari", "Kartika", "Nirmala UI", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-coastal-primary: #004341;
+  --color-coastal-primary-container: #0a5c5a;
+  --color-coastal-primary-dark: #8ed3cf;
+  --color-coastal-secondary: #ad3319;
+  --color-coastal-secondary-soft: #ffede9;
+  --color-coastal-secondary-ink: #630e00;
+  --color-coastal-surface: #f8faf9;
+  --color-coastal-surface-low: #f2f4f3;
+  --color-coastal-surface-container: #eceeed;
+  --color-coastal-surface-variant: #dae5e3;
+  --color-coastal-outline: #6f7978;
+  --color-coastal-outline-variant: #bec9c7;
+  --color-coastal-ink: #191c1c;
+  --color-coastal-ink-muted: #3f4948;
+  --color-coastal-success: #146c43;
+  --color-coastal-success-soft: #d1f2e1;
+  --color-coastal-success-ink: #0a3d24;
+  --color-coastal-warning: #9a4d00;
+  --color-coastal-warning-soft: #ffe8cc;
+  --color-coastal-warning-ink: #5c2d00;
+  --color-coastal-error: #ba1a1a;
+  --color-coastal-error-soft: #ffdad6;
+  --color-coastal-error-ink: #93000a;
+}
+
 @layer base {
   :root {
-    --brand-navy: #082d59;
-    --brand-midnight: #0a1f3d;
-    --brand-tray: #0879d9;
-    --brand-teal: #0d9488;
-    --brand-teal-light: #ccfbf1;
-    --brand-emerald: #059669;
-    --brand-coral: #ea580c;
-    --brand-amber: #f59e0b;
-    --brand-surface: #f5f8fc;
-    --brand-surface-low: #eff4ff;
-    --brand-surface-high: #dce9ff;
-    --brand-sky-tint: #f0f9ff;
-    --brand-highlight: #facc15;
-  }
-
-  html {
-    font-family: "Plus Jakarta Sans", "Noto Sans Malayalam", "Manjari", "Kartika", "Nirmala UI", system-ui, -apple-system, sans-serif;
-    -webkit-tap-highlight-color: transparent;
-    background-color: #f5f8fc;
-    color: #0b1c30;
+    --brand-primary: #004341;
+    --brand-primary-container: #0a5c5a;
+    --brand-secondary: #ad3319;
+    --brand-secondary-soft: #ffede9;
+    --brand-surface: #f8faf9;
+    --brand-surface-card: #ffffff;
+    --brand-surface-low: #f2f4f3;
+    --brand-surface-container: #eceeed;
+    --brand-surface-variant: #dae5e3;
+    --brand-outline: #6f7978;
+    --brand-outline-variant: #bec9c7;
+    --brand-ink: #191c1c;
+    --brand-ink-muted: #3f4948;
+    --brand-success: #146c43;
+    --brand-success-soft: #d1f2e1;
+    --brand-warning: #9a4d00;
+    --brand-warning-soft: #ffe8cc;
+    --brand-error: #ba1a1a;
+    --brand-error-soft: #ffdad6;
   }
 
   html.dark {
-    background-color: #000000;
-    color: #ffffff;
+    --brand-primary: #8ed3cf;
+    --brand-primary-container: #0a5c5a;
+    --brand-secondary: #ffb4a4;
+    --brand-secondary-soft: #8b1a02;
+    --brand-surface: #111414;
+    --brand-surface-card: #191c1c;
+    --brand-surface-low: #1d2020;
+    --brand-surface-container: #272b2a;
+    --brand-surface-variant: #3f4948;
+    --brand-outline: #899392;
+    --brand-outline-variant: #3f4948;
+    --brand-ink: #e1e3e2;
+    --brand-ink-muted: #bec9c7;
+    --brand-success: #6ee7b7;
+    --brand-success-soft: #0a3d24;
+    --brand-warning: #fdba74;
+    --brand-warning-soft: #5c2d00;
+    --brand-error: #ffb4ab;
+    --brand-error-soft: #93000a;
+    background-color: #111414;
+    color: #e1e3e2;
     color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    background-color: #f8faf9;
+    color: #191c1c;
   }
 
   body {
     min-height: 100vh;
     min-height: 100dvh;
     overflow-x: hidden;
-    background-color: #f5f8fc;
+    background-color: #f8faf9;
+    color: #191c1c;
   }
 
   html.dark body {
-    background-color: #000000;
+    background-color: #111414;
+    color: #e1e3e2;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
   }
 
   button,
@@ -52,8 +116,23 @@
   }
 
   :focus-visible {
-    outline: 3px solid #0879d9;
+    outline: 3px solid #004341;
     outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: #8ed3cf;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -66,6 +145,15 @@
 }
 
 .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 

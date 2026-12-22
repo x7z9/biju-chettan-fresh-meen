@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>More &amp; Settings — Biju Meen</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0A3D24',
+        'warning': '#9A4D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8CC',
+        'on-warning-container': '#5C2D00',
+        'light-primary': '#004341',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A5C5A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#AD3319',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE9',
+        'light-on-secondary-container': '#630E00',
+        'light-tertiary': '#5D2F14',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE6',
+        'light-on-tertiary-container': '#341100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF9',
+        'light-on-background': '#191C1C',
+        'light-surface': '#F8FAF9',
+        'light-surface-dim': '#D8DAD9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F3',
+        'light-surface-container': '#ECEEED',
+        'light-surface-container-high': '#E6E9E8',
+        'light-surface-container-highest': '#E1E3E2',
+        'light-on-surface': '#191C1C',
+        'light-surface-variant': '#DAE5E3',
+        'light-on-surface-variant': '#3F4948',
+        'light-outline': '#6F7978',
+        'light-outline-variant': '#BEC9C7',
+        'light-inverse-surface': '#2E3131',
+        'light-inverse-on-surface': '#EFF1F0',
+        'light-inverse-primary': '#8ED3CF',
+        'dark-primary': '#8ED3CF',
+        'dark-on-primary': '#003736',
+        'dark-primary-container': '#0A5C5A',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB4A4',
+        'dark-on-secondary': '#630E00',
+        'dark-secondary-container': '#8B1A02',
+        'dark-on-secondary-container': '#FFDAD3',
+        'dark-tertiary': '#FEB691',
+        'dark-on-tertiary': '#50240A',
+        'dark-tertiary-container': '#794528',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111414',
+        'dark-on-background': '#E1E3E2',
+        'dark-surface': '#111414',
+        'dark-surface-dim': '#111414',
+        'dark-surface-bright': '#363A39',
+        'dark-surface-container-lowest': '#0B0F0F',
+        'dark-surface-container-low': '#191C1C',
+        'dark-surface-container': '#1D2020',
+        'dark-surface-container-high': '#272B2A',
+        'dark-surface-container-highest': '#323535',
+        'dark-on-surface': '#E1E3E2',
+        'dark-surface-variant': '#3F4948',
+        'dark-on-surface-variant': '#BEC9C7',
+        'dark-outline': '#899392',
+        'dark-outline-variant': '#3F4948',
+        'dark-inverse-surface': '#E1E3E2',
+        'dark-inverse-on-surface': '#2E3131',
+        'dark-inverse-primary': '#1F6866',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '12px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-enter { animation: fadeSlideUp 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-enter { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col bg-light-surface relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky App Shell Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">set_meal</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">Biju Meen</span>
+          <span class="text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Tue, Dec 22 · 8:50 AM</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" class="min-h-[36px] px-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface font-label transition-transform duration-state-change active:scale-95">
+          <span data-design-text-token="label-sm">EN / മ</span>
+        </button>
+        <a href="../customer-storefront/CustomerStorefront.html" aria-label="Preview Customer Storefront" class="w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary flex items-center justify-center transition-transform duration-state-change active:scale-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Settings Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Storefront Identity Card -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md animate-enter" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="text-label-sm text-light-primary font-label" data-design-text-token="label-sm">Verified Harbour Vendor</span>
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Biju Chettante Fresh Fish</h1>
+          <p class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Beypore &amp; Munambam Landing · Morning Slot 6:30–10:30 AM</p>
+        </div>
+      </section>
+
+      <!-- Quality & Service Rules -->
+      <section class="flex flex-col gap-gutter-sm animate-enter">
+        <h2 class="font-headline text-title-md text-light-on-surface px-gutter-xs" data-design-text-token="title-md">Quality &amp; Service Rules</h2>
+
+        <!-- COMPONENT: toggle-description -->
+        <div data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md p-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Free Cleaning &amp; Cutting</span>
+            <span class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Show complimentary cleaning &amp; curry-cut badge on shared lists.</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Free Cleaning and Cutting" class="setting-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+
+        <div data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md p-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">100% Chemical-Free Guarantee</span>
+            <span class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Display FSSAI-aligned harbour freshness &amp; no-ammonia promise.</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Chemical Free Guarantee" class="setting-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+
+        <div data-component-id="toggle-description" data-component-type="toggle" data-component-variant="with-description" class="flex items-center justify-between gap-gutter-md p-gutter-md bg-light-surface-container-lowest border border-light-outline-variant rounded-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Show Prices by Default</span>
+            <span class="text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Include per-kg rates when exporting WhatsApp posters.</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Show Prices by Default" class="setting-switch relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full bg-light-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-6 rounded-full bg-light-on-primary shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- WhatsApp & Delivery Settings -->
+      <section class="flex flex-col gap-gutter-sm animate-enter">
+        <h2 class="font-headline text-title-md text-light-on-surface px-gutter-xs" data-design-text-token="title-md">Order &amp; Delivery Settings</h2>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">WhatsApp Order Number</span>
+            <input type="tel" inputmode="tel" value="+91 98470 12345" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Morning Delivery Window</span>
+            <input type="text" value="6:30 AM – 10:30 AM" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Customer Page Link -->
+      <section class="flex flex-col gap-gutter-sm animate-enter">
+        <h2 class="font-headline text-title-md text-light-on-surface px-gutter-xs" data-design-text-token="title-md">Customer Storefront</h2>
+        <!-- COMPONENT: card-interactive -->
+        <a href="../customer-storefront/CustomerStorefront.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="block bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">storefront</span>
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Open Customer Storefront</span>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_right</span>
+          </div>
+          <p class="text-body-md text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">Preview the live menu &amp; WhatsApp order flow your customers see.</p>
+        </a>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 max-w-md mx-auto h-16 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4 items-center px-gutter-xs" aria-label="Primary navigation">
+      <a href="../today-catch/TodayCatch.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">today</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+      </a>
+      <a href="../fish-catalog/FishCatalog.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">set_meal</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Catalog</span>
+      </a>
+      <a href="../new-catch/NewCatch.html" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">New Catch</span>
+      </a>
+      <a href="../more-settings/MoreSettings.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs min-h-[44px] text-light-primary">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tune</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.setting-switch').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const next = sw.getAttribute('aria-checked') !== 'true';
+          sw.setAttribute('aria-checked', String(next));
+          const thumb = sw.querySelector('span');
+          sw.classList.toggle('bg-light-primary', next);
+          sw.classList.toggle('bg-light-surface-container-highest', !next);
+          thumb.classList.toggle('translate-x-6', next);
+          thumb.classList.toggle('translate-x-1', !next);
+          thumb.classList.toggle('bg-light-on-primary', next);
+          thumb.classList.toggle('bg-light-surface-container-lowest', !next);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

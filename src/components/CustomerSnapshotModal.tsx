@@ -219,17 +219,17 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
       aria-modal="true"
       aria-labelledby="customer-snapshot-modal-title"
     >
-      <div className="w-full sm:max-w-xl max-h-[94dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0a0a0a] border border-transparent dark:border-neutral-800 shadow-2xl overflow-hidden">
+      <div className="w-full sm:max-w-xl max-h-[94dvh] flex flex-col rounded-t-3xl sm:rounded-[20px] bg-white dark:bg-[#191C1C] border border-transparent dark:border-[#3F4948] shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="px-4 py-3.5 border-b border-slate-200 dark:border-neutral-800 flex items-center justify-between gap-3 shrink-0">
+        <div className="px-4 py-3.5 border-b border-[#BEC9C7] dark:border-[#3F4948] flex items-center justify-between gap-3 shrink-0">
           <div className="min-w-0 flex-1">
             <h2
               id="customer-snapshot-modal-title"
-              className="text-base sm:text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words"
+              className="text-base sm:text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words"
             >
               {t(lang, 'customer_snapshot_title')}
             </h2>
-            <p className="text-xs text-slate-500 dark:text-neutral-400 tabular-nums mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-[#BEC9C7] tabular-nums mt-0.5">
               {payload.items.length} {t(lang, 'fish_word')}
               {urlInfo.length > 0 ? ` · ${urlInfo.length} chars` : ''} ·{' '}
               {t(lang, 'snapshot_size_label')}: {formatBytes(estimatedBytes)}
@@ -238,7 +238,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[44px] min-h-[44px] rounded-xl text-slate-600 dark:text-neutral-300 hover:bg-slate-100 dark:hover:bg-neutral-900 flex items-center justify-center shrink-0"
+            className="min-w-[44px] min-h-[44px] rounded-xl text-slate-600 dark:text-[#BEC9C7] hover:bg-slate-100 dark:hover:bg-neutral-900 flex items-center justify-center shrink-0"
             aria-label={t(lang, 'close')}
           >
             <X className="w-5 h-5" />
@@ -248,24 +248,24 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
         {/* Body */}
         <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4">
           {/* Honest static snapshot notice */}
-          <div className="rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 p-3 text-xs sm:text-sm text-[#082d59] dark:text-sky-200 flex items-start gap-2.5 leading-relaxed">
-            <ShieldCheck className="w-5 h-5 shrink-0 text-[#0879d9] dark:text-sky-400 mt-0.5" />
+          <div className="rounded-2xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800 p-3 text-xs sm:text-sm text-[#004341] dark:text-[#8ED3CF] flex items-start gap-2.5 leading-relaxed">
+            <ShieldCheck className="w-5 h-5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF] mt-0.5" />
             <span className="break-words">{t(lang, 'snapshot_honesty_banner')}</span>
           </div>
 
           {/* Customer Language Switch */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs sm:text-sm font-bold text-slate-700 dark:text-neutral-300">
+            <span className="text-xs sm:text-sm font-bold text-slate-700 dark:text-[#BEC9C7]">
               {t(lang, 'snapshot_lang_label')}
             </span>
-            <div className="flex gap-1 p-1 bg-slate-100 dark:bg-neutral-900 rounded-xl border border-slate-200/70 dark:border-neutral-800">
+            <div className="flex gap-1 p-1 bg-slate-100 dark:bg-[#1D2020] rounded-xl border border-[#BEC9C7] dark:border-[#3F4948]">
               <button
                 type="button"
                 onClick={() => setCustomerLang('ml')}
                 className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold ${
                   customerLang === 'ml'
-                    ? 'bg-[#082d59] dark:bg-[#0879d9] text-white'
-                    : 'text-slate-600 dark:text-neutral-300'
+                    ? 'bg-[#004341] dark:bg-[#0A5C5A] text-white'
+                    : 'text-slate-600 dark:text-[#BEC9C7]'
                 }`}
               >
                 മലയാളം
@@ -275,8 +275,8 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
                 onClick={() => setCustomerLang('en')}
                 className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold ${
                   customerLang === 'en'
-                    ? 'bg-[#082d59] dark:bg-[#0879d9] text-white'
-                    : 'text-slate-600 dark:text-neutral-300'
+                    ? 'bg-[#004341] dark:bg-[#0A5C5A] text-white'
+                    : 'text-slate-600 dark:text-[#BEC9C7]'
                 }`}
               >
                 English
@@ -285,7 +285,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
           </div>
 
           {/* Privacy Checkboxes */}
-          <div className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-3 space-y-2.5">
+          <div className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-3 space-y-2.5">
             <label className="flex items-center justify-between gap-3 cursor-pointer min-h-[36px]">
               <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-neutral-200">
                 {t(lang, 'snapshot_include_phone')}
@@ -294,7 +294,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
                 type="checkbox"
                 checked={includePhone}
                 onChange={(e) => setIncludePhone(e.target.checked)}
-                className="w-5 h-5 accent-[#0879d9]"
+                className="w-5 h-5 accent-[#0A5C5A]"
               />
             </label>
             <label className="flex items-center justify-between gap-3 cursor-pointer min-h-[36px]">
@@ -305,7 +305,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
                 type="checkbox"
                 checked={includePrices}
                 onChange={(e) => setIncludePrices(e.target.checked)}
-                className="w-5 h-5 accent-[#0879d9]"
+                className="w-5 h-5 accent-[#0A5C5A]"
               />
             </label>
             <label className="flex items-center justify-between gap-3 cursor-pointer min-h-[36px]">
@@ -316,7 +316,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
                 type="checkbox"
                 checked={includeQuantity}
                 onChange={(e) => setIncludeQuantity(e.target.checked)}
-                className="w-5 h-5 accent-[#0879d9]"
+                className="w-5 h-5 accent-[#0A5C5A]"
               />
             </label>
             <label className="flex items-center justify-between gap-3 cursor-pointer min-h-[36px]">
@@ -327,7 +327,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
                 type="checkbox"
                 checked={includeNotes}
                 onChange={(e) => setIncludeNotes(e.target.checked)}
-                className="w-5 h-5 accent-[#0879d9]"
+                className="w-5 h-5 accent-[#0A5C5A]"
               />
             </label>
             {settings.showDirectionsLink && settings.mapsQueryUrl && (
@@ -339,7 +339,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
                   type="checkbox"
                   checked={includeDirections}
                   onChange={(e) => setIncludeDirections(e.target.checked)}
-                  className="w-5 h-5 accent-[#0879d9]"
+                  className="w-5 h-5 accent-[#0A5C5A]"
                 />
               </label>
             )}
@@ -360,7 +360,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
             <button
               type="button"
               onClick={handleCopyLink}
-              className="min-h-[48px] px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-neutral-900 border border-slate-300 dark:border-neutral-700 text-slate-900 dark:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-slate-200 dark:hover:bg-neutral-800"
+              className="min-h-[48px] px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-[#1D2020] border border-slate-300 dark:border-[#3F4948] text-slate-900 dark:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-slate-200 dark:hover:bg-[#272B2A]"
             >
               {copied ? (
                 <>
@@ -387,7 +387,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
             <button
               type="button"
               onClick={handleNativeShare}
-              className="min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#0879d9] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-[#0667ba]"
+              className="min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#0A5C5A] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-[#004341]"
             >
               <Share2 className="w-4 h-4 shrink-0" />
               <span>{t(lang, 'snapshot_native_share')}</span>
@@ -398,7 +398,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
                 href={urlInfo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[46px] px-4 py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-[#082d59] dark:text-sky-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-sky-100 dark:hover:bg-sky-900/60"
+                className="min-h-[46px] px-4 py-2.5 rounded-2xl bg-sky-50 dark:bg-sky-950/50 border border-sky-200 dark:border-sky-800 text-[#004341] dark:text-[#8ED3CF] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-sky-100 dark:hover:bg-sky-900/60"
               >
                 <ExternalLink className="w-4 h-4 shrink-0" />
                 <span>{t(lang, 'view_day')} (Preview)</span>
@@ -407,7 +407,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
           </div>
 
           {/* Offline Standalone HTML Export */}
-          <div className="rounded-2xl border border-slate-200 dark:border-neutral-800 p-3.5 space-y-2.5 bg-slate-50 dark:bg-black">
+          <div className="rounded-2xl border border-[#BEC9C7] dark:border-[#3F4948] p-3.5 space-y-2.5 bg-slate-50 dark:bg-[#111414]">
             <label className="flex items-center justify-between gap-2 cursor-pointer">
               <span className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-neutral-200">
                 {t(lang, 'snapshot_html_with_photos')}
@@ -416,14 +416,14 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
                 type="checkbox"
                 checked={includeHtmlPhotos}
                 onChange={(e) => setIncludeHtmlPhotos(e.target.checked)}
-                className="w-5 h-5 accent-[#0879d9]"
+                className="w-5 h-5 accent-[#0A5C5A]"
               />
             </label>
             <button
               type="button"
               disabled={htmlBusy}
               onClick={handleDownloadHtml}
-              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-[#082d59] dark:bg-[#0879d9] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-[#0b3c75] dark:hover:bg-[#0667ba] disabled:opacity-60"
+              className="w-full min-h-[48px] px-4 py-2.5 rounded-2xl bg-[#004341] dark:bg-[#0A5C5A] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-[#0A5C5A] dark:hover:bg-[#004341] disabled:opacity-60"
             >
               <Download className="w-4 h-4 shrink-0" />
               <span>{htmlBusy ? t(lang, 'share_preparing') : t(lang, 'snapshot_download_html')}</span>
@@ -436,11 +436,11 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
           </div>
 
           {/* QR Code Toggle */}
-          <div className="rounded-2xl border border-slate-200 dark:border-neutral-800 p-3 space-y-3">
+          <div className="rounded-2xl border border-[#BEC9C7] dark:border-[#3F4948] p-3 space-y-3">
             <button
               type="button"
               onClick={() => setShowQr((v) => !v)}
-              className="w-full min-h-[42px] flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-[#082d59] dark:text-sky-300"
+              className="w-full min-h-[42px] flex items-center justify-between gap-2 text-xs sm:text-sm font-bold text-[#004341] dark:text-[#8ED3CF]"
             >
               <span className="flex items-center gap-2">
                 <QrCode className="w-4 h-4 shrink-0" />
@@ -452,7 +452,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
               <div className="space-y-3 text-center pt-1">
                 {qrSvg ? (
                   <>
-                    <div className="w-48 h-48 mx-auto rounded-2xl bg-white p-2 border border-slate-200 overflow-hidden">
+                    <div className="w-48 h-48 mx-auto rounded-2xl bg-white p-2 border border-[#BEC9C7] overflow-hidden">
                       <img
                         src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrSvg)}`}
                         alt={t(lang, 'qr_section_title')}
@@ -462,7 +462,7 @@ export const CustomerSnapshotModal: React.FC<CustomerSnapshotModalProps> = ({
                     <button
                       type="button"
                       onClick={handleDownloadQrPng}
-                      className="min-h-[42px] px-4 py-2 rounded-xl bg-slate-100 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 text-xs font-bold text-slate-800 dark:text-white inline-flex items-center gap-1.5"
+                      className="min-h-[42px] px-4 py-2 rounded-xl bg-slate-100 dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] text-xs font-bold text-slate-800 dark:text-white inline-flex items-center gap-1.5"
                     >
                       <Download className="w-4 h-4" />
                       <span>{t(lang, 'qr_download_png')}</span>

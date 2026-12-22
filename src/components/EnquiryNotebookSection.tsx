@@ -141,15 +141,15 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
   return (
     <section
       id="more-section-enquiries"
-      className="rounded-3xl bg-white dark:bg-[#0a0a0a] p-4 sm:p-5 border border-slate-200/80 dark:border-neutral-800 shadow-xs space-y-3"
+      className="rounded-[20px] bg-white dark:bg-[#191C1C] p-4 sm:p-5 border border-[#BEC9C7] dark:border-[#3F4948] shadow-xs space-y-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <ClipboardList className="w-5 h-5 shrink-0 text-[#0879d9] dark:text-sky-400" />
-          <h2 className="text-lg font-bold text-[#082d59] dark:text-sky-300 leading-snug break-words">
+          <ClipboardList className="w-5 h-5 shrink-0 text-[#0A5C5A] dark:text-[#8ED3CF]" />
+          <h2 className="text-lg font-bold text-[#004341] dark:text-[#8ED3CF] leading-snug break-words">
             {t(lang, 'enquiries_title')}
             {enquiries.length > 0 && (
-              <span className="ml-1.5 tabular-nums text-sm text-slate-600 dark:text-neutral-400">
+              <span className="ml-1.5 tabular-nums text-sm text-slate-600 dark:text-[#BEC9C7]">
                 ({enquiries.length})
               </span>
             )}
@@ -159,21 +159,21 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
         <button
           type="button"
           onClick={() => setShowForm((v) => !v)}
-          className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#0879d9] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:bg-[#0667ba]"
+          className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#0A5C5A] text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 hover:bg-[#004341]"
         >
           <Plus className="w-4 h-4 shrink-0" />
           <span>{t(lang, 'add_enquiry')}</span>
         </button>
       </div>
 
-      <p className="text-xs sm:text-sm text-slate-600 dark:text-neutral-400 leading-relaxed">
+      <p className="text-xs sm:text-sm text-slate-600 dark:text-[#BEC9C7] leading-relaxed">
         {t(lang, 'enquiries_hint')}
       </p>
 
       {showForm && (
         <form
           onSubmit={handleAdd}
-          className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-3.5 space-y-2.5"
+          className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-3.5 space-y-2.5"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input
@@ -181,20 +181,20 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder={t(lang, 'enquiry_customer_name')}
-              className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-sm text-slate-900 dark:text-white"
+              className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-neutral-950 text-sm text-slate-900 dark:text-white"
             />
             <input
               type="tel"
               value={customerPhone}
               onChange={(e) => setCustomerPhone(e.target.value)}
               placeholder={t(lang, 'enquiry_customer_phone')}
-              className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-sm text-slate-900 dark:text-white tabular-nums"
+              className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-neutral-950 text-sm text-slate-900 dark:text-white tabular-nums"
             />
             <select
               value={selectedFishName}
               onChange={(e) => setSelectedFishName(e.target.value)}
               aria-label={t(lang, 'enquiry_fish_label')}
-              className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-sm text-slate-900 dark:text-white"
+              className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-neutral-950 text-sm text-slate-900 dark:text-white"
             >
               {fishList.map((f) => (
                 <option key={f.id} value={f.nameMl}>
@@ -207,7 +207,7 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
               value={quantityNote}
               onChange={(e) => setQuantityNote(e.target.value)}
               placeholder={t(lang, 'enquiry_qty_label')}
-              className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-sm text-slate-900 dark:text-white"
+              className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-neutral-950 text-sm text-slate-900 dark:text-white"
             />
           </div>
           <input
@@ -215,19 +215,19 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder={t(lang, 'enquiry_note_label')}
-            className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-sm text-slate-900 dark:text-white"
+            className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-neutral-950 text-sm text-slate-900 dark:text-white"
           />
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="min-h-[42px] px-4 py-2 rounded-xl bg-white dark:bg-neutral-900 border border-slate-300 dark:border-neutral-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-neutral-200"
+              className="min-h-[42px] px-4 py-2 rounded-xl bg-white dark:bg-[#1D2020] border border-slate-300 dark:border-[#3F4948] text-xs sm:text-sm font-semibold text-slate-700 dark:text-neutral-200"
             >
               {t(lang, 'cancel')}
             </button>
             <button
               type="submit"
-              className="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-[#082d59] dark:bg-[#0879d9] text-white text-xs sm:text-sm font-bold"
+              className="flex-1 min-h-[42px] px-4 py-2 rounded-xl bg-[#004341] dark:bg-[#0A5C5A] text-white text-xs sm:text-sm font-bold"
             >
               {t(lang, 'save')}
             </button>
@@ -236,7 +236,7 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
       )}
 
       {sortedEnquiries.length === 0 ? (
-        <div className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-4 text-sm text-slate-500 dark:text-neutral-400">
+        <div className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-4 text-sm text-slate-500 dark:text-[#BEC9C7]">
           {t(lang, 'enquiries_empty')}
         </div>
       ) : (
@@ -244,7 +244,7 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
           {sortedEnquiries.map((item) => (
             <div
               key={item.id}
-              className="rounded-2xl bg-slate-50 dark:bg-black border border-slate-200 dark:border-neutral-800 p-3 space-y-2"
+              className="rounded-2xl bg-slate-50 dark:bg-[#111414] border border-[#BEC9C7] dark:border-[#3F4948] p-3 space-y-2"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
@@ -252,7 +252,7 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
                     {item.fishNameMl}
                     {item.quantityNote ? ` · ${item.quantityNote}` : ''}
                   </p>
-                  <p className="text-xs text-slate-600 dark:text-neutral-400 break-words">
+                  <p className="text-xs text-slate-600 dark:text-[#BEC9C7] break-words">
                     {[
                       item.customerName,
                       item.customerPhone,
@@ -262,7 +262,7 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
                       .join(' · ')}
                   </p>
                   {item.note && (
-                    <p className="text-xs text-slate-700 dark:text-neutral-300 mt-1 break-words">
+                    <p className="text-xs text-slate-700 dark:text-[#BEC9C7] mt-1 break-words">
                       {item.note}
                     </p>
                   )}
@@ -275,7 +275,7 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
                       void handleStatusChange(item, e.target.value as EnquiryStatus)
                     }
                     aria-label={t(lang, 'enquiry_fish_label')}
-                    className="min-h-[36px] px-2.5 py-1 rounded-xl border border-slate-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-xs font-bold text-slate-800 dark:text-white"
+                    className="min-h-[36px] px-2.5 py-1 rounded-xl border border-[#BEC9C7] dark:border-[#3F4948] bg-white dark:bg-[#1D2020] text-xs font-bold text-slate-800 dark:text-white"
                   >
                     {STATUS_KEYS.map((st) => (
                       <option key={st} value={st}>
@@ -300,7 +300,7 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 text-xs font-bold text-slate-800 dark:text-neutral-200 flex items-center gap-1.5"
+              className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] text-xs font-bold text-slate-800 dark:text-neutral-200 flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
               <span>{t(lang, 'export_enquiries_csv')}</span>
@@ -308,7 +308,7 @@ export const EnquiryNotebookSection: React.FC<EnquiryNotebookSectionProps> = ({
             <button
               type="button"
               onClick={handleExportJson}
-              className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 text-xs font-bold text-slate-800 dark:text-neutral-200 flex items-center gap-1.5"
+              className="min-h-[40px] px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#1D2020] border border-[#BEC9C7] dark:border-[#3F4948] text-xs font-bold text-slate-800 dark:text-neutral-200 flex items-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
               <span>{t(lang, 'export_enquiries_json')}</span>

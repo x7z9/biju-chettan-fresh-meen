@@ -107,7 +107,7 @@ export async function generateStandaloneCustomerHtml(
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>${titleSafe} — ${escapeHtmlText(snapshot.dateKey)}</title>
 <style>
-  :root{--navy:#082d59;--blue:#0879d9;--bg:#f5f8fc;--card:#ffffff;--ink:#0f172a;--muted:#475569;--border:#e2e8f0}
+  :root{--navy:#004341;--blue:#0A5C5A;--bg:#F8FAF9;--card:#ffffff;--ink:#0f172a;--muted:#475569;--border:#BEC9C7}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Malayalam",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:84px}
   header{background:var(--navy);color:#fff;padding:16px}
@@ -134,11 +134,11 @@ export async function generateStandaloneCustomerHtml(
   .price{margin:6px 0 0;font-size:.95rem;font-weight:800;color:var(--navy)}
   .meta{margin:4px 0 0;font-size:.8rem;color:#334155}
   .btn-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .btn{flex:1 1 auto;min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:#f0f9ff;color:var(--navy);font-weight:700;font-size:.78rem;text-decoration:none;text-align:center;cursor:pointer}
+  .btn{flex:1 1 auto;min-height:40px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:#F2F4F3;color:var(--navy);font-weight:700;font-size:.78rem;text-decoration:none;text-align:center;cursor:pointer}
   .bar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);border-top:1px solid var(--border);padding:10px 12px;display:flex;gap:8px;justify-content:center;backdrop-filter:blur(8px)}
   .cta{flex:1;max-width:220px;min-height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem;text-decoration:none;border:none;cursor:pointer}
   .cta.call{background:var(--navy);color:#fff}
-  .cta.wa{background:#059669;color:#fff}
+  .cta.wa{background:#146C43;color:#fff}
   @media print{.bar,.controls{display:none!important}body{padding-bottom:0}}
 </style>
 </head>
